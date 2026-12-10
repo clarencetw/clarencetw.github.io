@@ -1,7 +1,7 @@
 ---
 title: Mac 系統管理指令
 description: macOS Launchpad、Dock、Finder、screenshot 與系統查詢指令。
-lastmod: 2026-07-11T00:00:00+08:00
+lastmod: 2026-12-11T00:00:00+08:00
 weight: 210
 menu:
   notes:
@@ -13,7 +13,7 @@ menu:
 
 {{< note title="版本與安全範圍" >}}
 
-**最後檢視：2026-07-11**
+**最後檢視：2026-07-11；2026-12-11 修正部分指令、用語與風險標示**
 
 這是通用指令速查，不是綁定特定版本的完整 runbook。執行前請確認工具版本、目前官方文件、帳號／主機／路徑等目標；涉及 deploy、destroy、delete、prune、sync、upgrade 或系統設定變更的指令，可能造成費用、停機或資料遺失，請先預覽差異並視需要備份。
 
@@ -59,7 +59,7 @@ killall Dock
 defaults write com.apple.dock orientation -string "left"
 killall Dock
 
-# 移除 Dock 中所有 app (只保留 Finder 和垃圾桶)
+# ⚠️ 移除 Dock 中所有 app (只保留 Finder 和垃圾桶)，原本的排列不會保留
 defaults write com.apple.dock persistent-apps -array
 killall Dock
 
@@ -96,7 +96,7 @@ defaults write com.apple.finder ShowPathbar -bool true
 # 顯示狀態列
 defaults write com.apple.finder ShowStatusBar -bool true
 
-# 設定預設檢視方式 (icnv=圖示, Nlsv=列表, clmv=欄位, Flwv=Cover Flow)
+# 設定預設檢視方式 (icnv=圖示, Nlsv=列表, clmv=欄位, glyv=圖庫)
 defaults write com.apple.finder FXPreferredViewStyle -string "Nlsv"
 
 # 設定新 Finder 視窗開啟位置為家目錄
@@ -119,7 +119,7 @@ killall SystemUIServer
 # 更改截圖檔案格式 (png, jpg, gif, pdf, tiff)
 defaults write com.apple.screencapture type -string "jpg"
 
-# 移除截圖檔名中的陰影
+# 關閉視窗截圖的陰影
 defaults write com.apple.screencapture disable-shadow -bool true
 
 # 截圖不顯示浮動縮圖
@@ -188,10 +188,10 @@ sudo killall -HUP mDNSResponder
 # 查看 Wi-Fi 密碼 (需要管理員密碼)
 security find-generic-password -wa "WiFi名稱"
 
-# 掃描 Wi-Fi 網路
-/System/Library/PrivateFrameworks/Apple80211.framework/Versions/Current/Resources/airport -s
+# 掃描 Wi-Fi 網路：舊版 macOS 的 airport 工具已被 Apple 棄用，
+# 新版請改用「無線診斷」或 system_profiler SPAirPortDataType
 
-# 連接 Wi-Fi
+# 連線到 Wi-Fi（⚠️ 密碼會留在 shell history 與行程列表，共用主機請改用系統設定）
 networksetup -setairportnetwork en0 "WiFi名稱" "密碼"
 ```
 
@@ -234,7 +234,7 @@ pmset -g log | grep -E "(Sleep|Wake)"
 killall "應用程式名稱"
 pkill -f "應用程式名稱"
 
-# 查看運行中的程序
+# 查看執行中的行程
 ps aux | grep "應用程式名稱"
 top -o cpu  # 按 CPU 使用率排序
 
@@ -244,7 +244,7 @@ open /Applications/Safari.app
 
 # 開啟檔案 (使用預設應用程式)
 open file.txt
-open .  # 在 Finder 中開啟當前目錄
+open .  # 在 Finder 中開啟目前目錄
 
 # 查看應用程式資訊
 mdls /Applications/Safari.app
@@ -291,22 +291,17 @@ shasum -a 256 filename
 {{< note title="系統維護" >}}
 
 ```bash
-# 清理系統快取
-sudo rm -rf ~/Library/Caches/*
-sudo rm -rf /Library/Caches/*
-sudo rm -rf /System/Library/Caches/*
-
 # 重建 Spotlight 索引
 sudo mdutil -E /
 
-# 修復磁碟權限 (macOS 10.11 之前)
+# 修復磁碟權限 (僅適用 OS X 10.10 以前；10.11 起已移除這個指令)
 sudo diskutil repairPermissions /
 
 # 驗證/修復磁碟
 diskutil verifyVolume /
 sudo diskutil repairVolume /
 
-# 查看系統日誌
+# 查看系統 log
 log show --predicate 'process == "kernel"' --last 1h
 console  # 開啟 Console 應用程式
 

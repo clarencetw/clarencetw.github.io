@@ -20,9 +20,9 @@ Clarence 的個人網站、作品集與技術知識庫。
 - `content/posts`：長篇技術文章。
 - `content/notes`：較短的技術筆記。
 - `assets/images`：由 Hugo 處理的原始圖片。
-- `assets/styles/override.scss`：載入在 Toha theme 之後的本地視覺樣式。
+- `assets/styles/override.scss`：載入在 Toha theme 之後的本站視覺樣式。
 - `resume`：找回的 JSON Resume 原始資料、保守版現況草稿與來源考證。
-- `layouts/partials/header.html`：本地 SEO metadata、`hreflang`、`llms.txt` discoverability 與 JSON-LD。
+- `layouts/partials/header.html`：本站 SEO metadata、`hreflang`、`llms.txt` discoverability 與 JSON-LD。
 - `static/llms.txt`：AI / LLM crawler 使用的網站導覽摘要。
 - `.github/workflows`：GitHub Pages deployment、Lighthouse checks 與定期 theme update workflow。
 
@@ -85,12 +85,12 @@ npm run theme:update
 - 部署前 `npm run audit` 應維持零漏洞。
 - Dependabot 追蹤 GitHub Actions、npm 與 Go module updates。
 - 定期 theme update workflow 會從 `dependencies/update-theme` 開 pull request。
-- `package.hugo.json` 在重新產生依賴設定時保留已修補的 KaTeX 版本要求；根目錄的 npm override 讓 Mermaid 使用相同版本。更新依賴後執行 `npm run check`；也可從 GitHub Actions 手動執行 Theme Update。
+- `package.hugo.json` 在重新產生相依套件設定時保留已修補的 KaTeX 版本要求；根目錄的 npm override 讓 Mermaid 使用相同版本。更新相依套件後執行 `npm run check`；也可從 GitHub Actions 手動執行 Theme Update。
 - GitHub Pages 會將產出的 `public` directory 發佈到 `gh-pages` branch。
 - GitHub Actions 會執行 Lighthouse assertions。Netlify 使用相同的 Hugo 建置流程，移除與目前 Node.js 版本不相容的舊 Lighthouse Build Plugin。
 - 這個 repository 的多數 npm packages 由 Toha Hugo module 透過 `hugo mod npm pack` 產生；除非 Toha module metadata 已更新，不建議手動升級 major version，避免和 theme 需求衝突。
 - Theme 的 npm packages 只宣告在 Hugo 產生的 `packages/hugoautogen/package.json`（npm workspace）；根目錄 `package.json` 只列本站自己需要的 `@fontsource/mulish`、`katex`、`simple-icons` 與 `sass-embedded`。不要把 theme packages 複製回根目錄，否則 Hugo 會打包到根目錄的舊版本。
-- 根目錄的 `flat-cache` override 用來移除 theme 的 ESLint 8 開發工具鏈帶進來的 `rimraf` / `glob`（GHSA-c6wh-w8c3-cv3g）；Toha 升級到不依賴 `flat-cache@3` 的 ESLint 後即可移除。
+- 根目錄的 `flat-cache` override 用來移除 theme 的 ESLint 8 開發工具鏈帶進來的 `rimraf` / `glob`（GHSA-c6wh-w8c3-cv3g）；Toha 升級到不再使用 `flat-cache@3` 的 ESLint 後即可移除。
 - GitHub issue、pull request 與 commit title 如果對應到一個變更，應使用英文 Conventional Commits；description 使用繁體中文，方便日後回看脈絡。
 
 ## SEO / AI crawler
@@ -100,7 +100,7 @@ npm run theme:update
 - `layouts/partials/header.html` 會輸出 canonical、`hreflang`、指向 `llms.txt` 的 `describedby` link、各頁的 Markdown alternate、Open Graph 圖與 Person / WebSite JSON-LD。
 - `static/clarencetw-og.png`、`static/_headers`、`static/_redirects` 會透過 `static` mount 發佈到 `public` root。
 - Hugo 原生產生三語個人簡介、文章與筆記的 `index.md`。使用頁面的 Markdown link，或在頁面 URL 結尾加上 `index.md` 即可閱讀；維持純靜態網站，沒有新增套件或 server functions。
-- Content Signals 允許搜尋與 AI 讀取（`search=yes, ai-input=yes`），訓練用途未指定；`Link` headers 公開 `/llms.txt`。若需要 `Accept: text/markdown` 自動轉換，可在符合方案條件時啟用 [Cloudflare Markdown for Agents](https://developers.cloudflare.com/fundamentals/reference/markdown-for-agents/)，直接 Markdown URL 不依賴此功能。
+- Content Signals 允許搜尋與 AI 讀取（`search=yes, ai-input=yes`），訓練用途未指定；`Link` headers 公開 `/llms.txt`。若需要 `Accept: text/markdown` 自動轉換，可在符合方案條件時啟用 [Cloudflare Markdown for Agents](https://developers.cloudflare.com/fundamentals/reference/markdown-for-agents/)，直接 Markdown URL 不需要此功能。
 
 ## Vercel
 
@@ -115,7 +115,7 @@ npm run theme:update
 
 ## Cloudflare Pages
 
-- Build system：建議使用 Pages v3，並用環境變數固定必要版本，避免依賴 build image 預設值。
+- Build system：建議使用 Pages v3，並用環境變數固定必要版本，避免仰賴 build image 預設值。
 - Build command：`npm run build`。Cloudflare Pages 會先依照 `package-lock.json` 自動安裝 dependencies；如果要手動控制安裝流程，才改用 `SKIP_DEPENDENCY_INSTALL=1` 搭配 `npm ci && npm run build`。
 - Output directory：`public`。
 - `.node-version` 會固定 Node.js `24`，避免 Cloudflare Pages 使用 v2 build image 預設的 Node.js 18。

@@ -102,7 +102,7 @@ experiences:
           - Network planning and setup
 
   - company:
-      name: Business Next Media Corp. 
+      name: Business Next Media Corp.
       url: "https://www.bnext.com.tw/author/4039"
       location: Author
       # company overview
@@ -117,29 +117,29 @@ experiences:
   - company:
       name: 5xRuby CO.
       url: "https://5xruby.com/"
-      location: lecturer
+      location: Instructor
       # company overview
       # overview:
     positions:
-      - designation: Education training instructor
+      - designation: Training instructor
         start: 2022
         end: 2022
 
   - company:
       name: AWS User Group Taiwan
       url: "https://www.facebook.com/groups/awsugtw/"
-      location: lecturer
+      location: Speaker
       # company overview
       # overview:
     positions:
-      - designation: lecturer
+      - designation: Speaker
         start: 12 2021
         end: 12 2021
         responsibilities:
           - "[AWS User Group Taiwan Meetup 2021-12 線上 / 下小聚](https://awsugtw.kktix.cc/events/awsug-202112) [AWS 初心者 - 用 AWS CDK 我也可以一鍵上傳前端網站](https://hackmd.io/@clarencetw/aws-cdk-one-click-deploy-front-end)"
 
   - company:
-      name: DrMaster Press Co., Ltd. 
+      name: DrMaster Press Co., Ltd.
       url: "https://www.drmaster.com.tw/Bookinfo.asp?BookID=MP22149"
       location: Author
       # company overview
@@ -165,7 +165,7 @@ experiences:
         start: 11 2015
         end: 11 2020
         responsibilities:
-          - Web development - Node.js, Go, C/C++, PostgreSQL
+          - Network application development - Node.js, Go, C/C++, PostgreSQL
           - Backend program development - Node.js, PostgreSQL, Docker
 
   - company:
@@ -174,11 +174,11 @@ experiences:
       location: Computer and Information Network Center
       overview: Deal with network problems or computer repairs
     positions:
-      - designation: Part-time worker 
+      - designation: Part-time worker
         start: 06 2012
         end: 06 2017
         responsibilities:
-          - Network Basics Debugging and Tracking with Fluke
+          - Network troubleshooting, including cable tracing with Fluke testers
           - Computer system maintenance
 
   - featured: true

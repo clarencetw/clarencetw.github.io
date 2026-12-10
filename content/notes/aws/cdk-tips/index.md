@@ -38,8 +38,8 @@ cdk destroy
 
 {{< /note >}}
 
-<!-- CDK 最佳實踐 -->
-{{< note title="CDK 最佳實踐" >}}
+<!-- CDK 最佳實務 -->
+{{< note title="CDK 最佳實務" >}}
 
 1. **使用 Environment 變數**
 ```typescript

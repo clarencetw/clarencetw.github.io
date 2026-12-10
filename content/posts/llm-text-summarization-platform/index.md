@@ -35,9 +35,9 @@ categories: ["Portfolio", "Engineering"]
 2. **切段**：先估算 token 數，超過模型可處理的長度就依段落或語意邊界切段，必要時保留少量重疊，避免重點剛好被切斷。
 3. **模型呼叫**：短文字直接摘要；長文字用 map-reduce 的方式，先對每一段產生摘要，再把段落摘要合併成最終摘要。這樣每次呼叫的輸入都在可控範圍內，失敗時也只需要重跑單一段落。
 4. **驗證**：檢查輸出格式、必要欄位、長度與明顯的錯誤，不通過就標記為失敗或進入重試。
-5. **輸出**：把結果連同使用的模型、prompt 版本與處理狀態一起保存，之後才能追查與比較。
+5. **輸出**：把結果連同使用的模型、prompt 版本與處理狀態一起留存，之後才能追查與比較。
 
-使用 local model 時，context length 要特別留意。Ollama 的預設 context length 會依 VRAM 大小決定，可以用 `OLLAMA_CONTEXT_LENGTH` 調整，並透過 `ollama ps` 的 CONTEXT 欄位確認實際配置（[Context length 官方文件](https://docs.ollama.com/context-length)）。如果沒有確認這個設定，長文字可能沒有被模型完整看到。Ollama 的安裝、指令與環境變數，我整理在 [Ollama 指令與設定速查]({{< ref "/notes/llm/ollama-setup" >}})。
+使用 local model 時，context length 要特別留意。Ollama 的預設 context length 會依 VRAM 大小決定，可以用 `OLLAMA_CONTEXT_LENGTH` 調整，並透過 `ollama ps` 的 CONTEXT 欄位確認實際設定（[Context length 官方文件](https://docs.ollama.com/context-length)）。如果沒有確認這個設定，長文字可能沒有被模型完整看到。Ollama 的安裝、指令與環境變數，我整理在 [Ollama 指令與設定速查]({{< ref "/notes/llm/ollama-setup" >}})。
 
 ### 用 structured output 讓下游可以接
 
@@ -102,4 +102,4 @@ OpenAI 的文件也提醒，structured output 只保證格式，應該另外建�
 - **先把流程設計好，再挑模型。** 前處理、切段、驗證與重試做好之後，換模型的成本會低很多。
 - **Cloud 與 local 不是二選一。** 讓兩者都能接上同一套流程，再依資料、品質與成本決定每一類工作走哪一邊。
 - **格式正確不等於內容正確。** schema 驗證擋得住格式錯誤，擋不住摘要漏掉重點，人工抽查不能省。
-- **能追查比一次做對更重要。** 保存模型、prompt 版本、token 用量與處理狀態，出問題時才知道要從哪裡查起。
+- **能追查比一次做對更重要。** 留存模型、prompt 版本、token 用量與處理狀態，出問題時才知道要從哪裡查起。

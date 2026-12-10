@@ -1,7 +1,7 @@
 ---
 title: 套件管理指令
 description: Homebrew、APT、DNF、YUM 與其他 package manager 常用操作。
-lastmod: 2026-07-11T00:00:00+08:00
+lastmod: 2026-12-11T00:00:00+08:00
 weight: 310
 menu:
   notes:
@@ -13,7 +13,7 @@ menu:
 
 {{< note title="版本與安全範圍" >}}
 
-**最後檢視：2026-07-11**
+**最後檢視：2026-07-11；2026-12-11 修正部分指令、用語與風險標示**
 
 這是通用指令速查，不是綁定特定版本的完整 runbook。執行前請確認工具版本、目前官方文件、帳號／主機／路徑等目標；涉及 deploy、destroy、delete、prune、sync、upgrade 或系統設定變更的指令，可能造成費用、停機或資料遺失，請先預覽差異並視需要備份。
 
@@ -198,7 +198,7 @@ dnf list installed
 sudo dnf clean all
 ```
 
-**YUM (CentOS 7)：**
+**YUM (CentOS 7，已於 2024-06 終止支援，僅供維護舊系統參考)：**
 ```bash
 # 更新套件
 sudo yum update
@@ -264,9 +264,11 @@ snap version
 
 **Node.js 與 npm：**
 ```bash
-# Ubuntu/Debian
-curl -fsSL https://deb.nodesource.com/setup_18.x | sudo -E bash -
-sudo apt-get install -y nodejs
+# Ubuntu/Debian (NodeSource 的 LTS 套件庫；執行前先檢視下載的 script)
+sudo apt install -y curl
+curl -fsSL https://deb.nodesource.com/setup_lts.x -o nodesource_setup.sh
+sudo -E bash nodesource_setup.sh
+sudo apt install -y nodejs
 
 # macOS
 brew install node
@@ -278,13 +280,24 @@ npm --version
 
 **Docker：**
 ```bash
-# Ubuntu
+# Ubuntu (依 Docker 官方 apt repository 安裝方式；apt-key 已棄用，改用 keyring)
 sudo apt update
-sudo apt install apt-transport-https ca-certificates curl software-properties-common
-curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo apt-key add -
-sudo add-apt-repository "deb [arch=amd64] https://download.docker.com/linux/ubuntu $(lsb_release -cs) stable"
+sudo apt install ca-certificates curl
+sudo install -m 0755 -d /etc/apt/keyrings
+sudo curl -fsSL https://download.docker.com/linux/ubuntu/gpg -o /etc/apt/keyrings/docker.asc
+sudo chmod a+r /etc/apt/keyrings/docker.asc
+
+sudo tee /etc/apt/sources.list.d/docker.sources <<EOF
+Types: deb
+URIs: https://download.docker.com/linux/ubuntu
+Suites: $(. /etc/os-release && echo "${UBUNTU_CODENAME:-$VERSION_CODENAME}")
+Components: stable
+Architectures: $(dpkg --print-architecture)
+Signed-By: /etc/apt/keyrings/docker.asc
+EOF
+
 sudo apt update
-sudo apt install docker-ce
+sudo apt install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
 
 # macOS
 brew install --cask docker
@@ -293,7 +306,7 @@ brew install --cask docker
 sudo systemctl start docker
 sudo systemctl enable docker
 
-# 將使用者加入 docker 群組
+# ⚠️ 將使用者加入 docker 群組：docker 群組等同 root 權限，只加入可信任的帳號
 sudo usermod -aG docker $USER
 ```
 
@@ -312,9 +325,11 @@ git config --global user.email "your.email@example.com"
 
 **Hugo：**
 ```bash
-# Ubuntu (從 GitHub 下載)
-wget https://github.com/gohugoio/hugo/releases/download/v0.148.1/hugo_extended_0.148.1_linux-amd64.deb
-sudo dpkg -i hugo_extended_0.148.1_linux-amd64.deb
+# Ubuntu (從 GitHub Releases 下載；把 HUGO_VERSION 換成要安裝的版本)
+# Hugo 0.170.0 起只有單一版本，不再有 extended 版；使用 Sass 需另外安裝 Dart Sass
+HUGO_VERSION=0.172.0
+wget "https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_${HUGO_VERSION}_linux-amd64.deb"
+sudo dpkg -i "hugo_${HUGO_VERSION}_linux-amd64.deb"
 
 # macOS
 brew install hugo

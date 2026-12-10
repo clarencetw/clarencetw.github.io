@@ -1,7 +1,7 @@
 ---
 title: AWS CLI 基礎指令
-description: AWS CLI 安裝、profile、S3、EC2 與 IAM 常用操作。
-lastmod: 2026-07-11T00:00:00+08:00
+description: AWS CLI 安裝、profile 與 S3 常用操作。
+lastmod: 2026-12-11T00:00:00+08:00
 weight: 120
 menu:
   notes:
@@ -13,7 +13,7 @@ menu:
 
 {{< note title="版本與安全範圍" >}}
 
-**最後檢視：2026-07-11**
+**最後檢視：2026-07-11；2026-12-11 修正部分指令、用語與風險標示**
 
 這是通用指令速查，不是綁定特定版本的完整 runbook。執行前請確認工具版本、目前官方文件、帳號／主機／路徑等目標；涉及 deploy、destroy、delete、prune、sync、upgrade 或系統設定變更的指令，可能造成費用、停機或資料遺失，請先預覽差異並視需要備份。
 
@@ -24,20 +24,15 @@ menu:
 
 **安裝 AWS CLI：**
 ```bash
-# macOS (使用 Homebrew)
+# macOS (使用 Homebrew，安裝的是 AWS CLI v2)
 brew install awscli
 
-# Ubuntu/Debian
-sudo apt update
-sudo apt install awscli
-
-# 使用 pip 安裝
-pip install awscli
-
-# 安裝 AWS CLI v2 (推薦)
+# Linux x86_64：官方 AWS CLI v2 安裝程式 (ARM 請改用 awscli-exe-linux-aarch64.zip)
 curl "https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip" -o "awscliv2.zip"
 unzip awscliv2.zip
 sudo ./aws/install
+
+# 發行版套件庫或 pip 的 awscli 可能是舊版或 v1，安裝後請用 aws --version 確認
 
 # 驗證安裝
 aws --version
@@ -73,7 +68,7 @@ export AWS_SECRET_ACCESS_KEY=your_secret_key
 export AWS_DEFAULT_REGION=us-east-1
 export AWS_PROFILE=myprofile
 
-# 查看當前設定
+# 查看目前設定
 aws sts get-caller-identity
 ```
 
@@ -94,7 +89,7 @@ aws s3 mb s3://my-bucket-name --region ap-northeast-1
 # 刪除空的 bucket
 aws s3 rb s3://my-bucket-name
 
-# 刪除 bucket 及所有內容
+# ⚠️ 刪除 bucket 及所有內容，無法復原
 aws s3 rb s3://my-bucket-name --force
 
 # 查看 bucket 內容
@@ -137,12 +132,13 @@ aws s3 mv s3://my-bucket-name/old-file.txt s3://my-bucket-name/new-file.txt
 # 刪除檔案
 aws s3 rm s3://my-bucket-name/file.txt
 
-# 刪除目錄及所有內容
+# ⚠️ 刪除目錄及所有內容；可先加 --dryrun 預覽
 aws s3 rm s3://my-bucket-name/folder --recursive
 
 # 設定檔案權限 (ACL)
-aws s3 cp file.txt s3://my-bucket-name/ --acl public-read
-aws s3 cp file.txt s3://my-bucket-name/ --acl private
+# 新建立的 bucket 預設停用 ACL (Object Ownership: Bucket owner enforced)，
+# 帶 --acl public-read 會回傳 AccessControlListNotSupported；公開讀取請改用 bucket policy
+aws s3 cp file.txt s3://my-bucket-name/ --acl bucket-owner-full-control
 
 # 設定 Content-Type
 aws s3 cp index.html s3://my-bucket-name/ --content-type "text/html"
@@ -165,7 +161,8 @@ aws s3 sync ./folder s3://my-bucket-name/ --exclude "*.tmp"
 # 複合條件
 aws s3 sync ./folder s3://my-bucket-name/ --exclude "*" --include "*.jpg" --include "*.png"
 
-# 刪除本地不存在的檔案
+# ⚠️ 刪除本機不存在的檔案；來源路徑打錯會清空目的地，先用 --dryrun 確認
+aws s3 sync ./folder s3://my-bucket-name/ --delete --dryrun
 aws s3 sync ./folder s3://my-bucket-name/ --delete
 ```
 
@@ -190,10 +187,11 @@ aws s3 ls s3://my-bucket-name/logs/ --recursive
 # 啟用靜態網站託管
 aws s3 website s3://my-bucket-name --index-document index.html --error-document error.html
 
-# 上傳網站檔案並設定公開讀取
-aws s3 sync ./website s3://my-bucket-name --acl public-read
+# 上傳網站檔案 (新 bucket 預設停用 ACL，公開讀取由下方的 bucket policy 控制)
+aws s3 sync ./website s3://my-bucket-name
 
-# 設定 bucket policy (允許公開讀取)
+# ⚠️ 設定 bucket policy (允許公開讀取)：bucket 內所有物件都會對外公開，
+# 而且要先關閉這個 bucket 的 Block Public Access 才會生效；請確認裡面沒有不該公開的檔案
 cat > bucket-policy.json << EOF
 {
     "Version": "2012-10-17",
@@ -241,6 +239,9 @@ cat > lifecycle.json << EOF
         {
             "ID": "TransitionToIA",
             "Status": "Enabled",
+            "Filter": {
+                "Prefix": ""
+            },
             "Transitions": [
                 {
                     "Days": 30,
@@ -305,8 +306,12 @@ cat > replication.json << EOF
         {
             "ID": "ReplicateToBackup",
             "Status": "Enabled",
+            "Priority": 1,
             "Filter": {
                 "Prefix": "important/"
+            },
+            "DeleteMarkerReplication": {
+                "Status": "Disabled"
             },
             "Destination": {
                 "Bucket": "arn:aws:s3:::backup-bucket-name",
@@ -336,13 +341,13 @@ aws s3api delete-bucket-replication --bucket my-bucket-name
 # 產生預簽名 URL (臨時存取連結)
 aws s3 presign s3://my-bucket-name/file.txt --expires-in 3600
 
-# 計算檔案 MD5 雜湊值
+# 取得物件的 ETag (單次上傳且未使用 SSE-KMS 時等於 MD5；multipart 上傳則不是)
 aws s3api head-object --bucket my-bucket-name --key file.txt --query 'ETag' --output text
 
-# 批次操作 (使用 xargs)
+# ⚠️ 批次刪除 (使用 xargs)：先拿掉最後的 xargs 段，確認列出的檔案無誤再執行
 aws s3 ls s3://my-bucket-name --recursive | grep ".log" | awk '{print $4}' | xargs -I {} aws s3 rm s3://my-bucket-name/{}
 
-# 監控傳輸進度
+# 大檔傳輸時關閉 CLI 的讀寫逾時
 aws s3 cp large-file.zip s3://my-bucket-name/ --cli-read-timeout 0 --cli-write-timeout 0
 
 # 設定多部分上傳閾值

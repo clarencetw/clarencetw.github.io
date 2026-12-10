@@ -107,4 +107,15 @@
 &lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;ollama ps
 &lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#8b949e;font-style:italic"&gt;# 立即卸載模型，釋放 RAM / VRAM（不會刪除檔案）&lt;/span&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;ollama stop llama3.2&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;&lt;code&gt;ollama ps&lt;/code&gt; 的 &lt;code&gt;PROCESSOR&lt;/code&gt; 欄位：&lt;code&gt;100% GPU&lt;/code&gt; 代表完全載入 GPU；&lt;code&gt;100% CPU&lt;/code&gt; 代表完全在系統記憶體；&lt;code&gt;48%/52% CPU/GPU&lt;/code&gt; 代表部分在 GPU、部分在系統記憶體。&lt;/p&gt;</description></item></channel></rss>
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;ollama stop llama3.2&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;&lt;code&gt;ollama ps&lt;/code&gt; 的 &lt;code&gt;PROCESSOR&lt;/code&gt; 欄位：&lt;code&gt;100% GPU&lt;/code&gt; 代表完全載入 GPU；&lt;code&gt;100% CPU&lt;/code&gt; 代表完全在系統記憶體；&lt;code&gt;48%/52% CPU/GPU&lt;/code&gt; 代表部分在 GPU、部分在系統記憶體。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;查看模型資訊：&lt;/strong&gt;&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;ollama show llama3.2
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;ollama show llama3.2 --modelfile &lt;span style="color:#8b949e;font-style:italic"&gt;# 顯示 Modelfile&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;ollama show llama3.2 --parameters &lt;span style="color:#8b949e;font-style:italic"&gt;# 顯示參數&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;ollama show llama3.2 --template &lt;span style="color:#8b949e;font-style:italic"&gt;# 顯示 template&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;ollama show llama3.2 --system &lt;span style="color:#8b949e;font-style:italic"&gt;# 顯示 system message&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;ollama show llama3.2 --license &lt;span style="color:#8b949e;font-style:italic"&gt;# 顯示授權&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;script 裡請寫明完整模型名稱與 tag，避免預設模型或 &lt;code&gt;latest&lt;/code&gt; 變動後結果悄悄改變。&lt;/p&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/section&gt;</description></item></channel></rss>

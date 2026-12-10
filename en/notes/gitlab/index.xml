@@ -4,4 +4,8 @@
 &lt;div class="card"&gt;
 &lt;div class="card-body"&gt;&lt;p&gt;&lt;strong&gt;Last reviewed: October 26, 2026&lt;/strong&gt;&lt;/p&gt;
 &lt;p&gt;Checked against the official GitLab documentation on October 26, 2026, when the latest GitLab Runner release was v19.5.1. Settings and defaults change between versions; before production use, check &lt;a href="https://docs.gitlab.com/runner/configuration/advanced-configuration/" target="_blank" rel="noopener"&gt;Runner advanced configuration&lt;/a&gt;, &lt;a href="https://docs.gitlab.com/runner/register/" target="_blank" rel="noopener"&gt;Registering runners&lt;/a&gt;, and &lt;a href="https://docs.gitlab.com/ci/variables/predefined_variables/" target="_blank" rel="noopener"&gt;Predefined CI/CD variables&lt;/a&gt;.&lt;/p&gt;
-&lt;p&gt;&lt;code&gt;privileged = true&lt;/code&gt;, mounting &lt;code&gt;/var/run/docker.sock&lt;/code&gt;, &lt;code&gt;gitlab-runner unregister&lt;/code&gt;, and &lt;code&gt;gitlab-runner verify --delete&lt;/code&gt; carry security or irreversible risks and are flagged below. Back up &lt;code&gt;config.toml&lt;/code&gt; before changing it. Runner tokens and registry passwords are secrets; keep them out of repositories and CI logs.&lt;/p&gt;</description></item></channel></rss>
+&lt;p&gt;&lt;code&gt;privileged = true&lt;/code&gt;, mounting &lt;code&gt;/var/run/docker.sock&lt;/code&gt;, &lt;code&gt;gitlab-runner unregister&lt;/code&gt;, and &lt;code&gt;gitlab-runner verify --delete&lt;/code&gt; carry security or irreversible risks and are flagged below. Back up &lt;code&gt;config.toml&lt;/code&gt; before changing it. Runner tokens and registry passwords are secrets; keep them out of repositories and CI logs.&lt;/p&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/section&gt;</description></item></channel></rss>

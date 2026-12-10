@@ -107,4 +107,15 @@
 &lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;ollama ps
 &lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#8b949e;font-style:italic"&gt;# モデルをアンロードして RAM / VRAM を解放（ファイルは削除しない）&lt;/span&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;ollama stop llama3.2&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;&lt;code&gt;ollama ps&lt;/code&gt; の &lt;code&gt;PROCESSOR&lt;/code&gt; 列は、&lt;code&gt;100% GPU&lt;/code&gt; なら GPU に完全ロード、&lt;code&gt;100% CPU&lt;/code&gt; ならシステムメモリに完全ロード、&lt;code&gt;48%/52% CPU/GPU&lt;/code&gt; なら両方に分散していることを示します。&lt;/p&gt;</description></item></channel></rss>
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;ollama stop llama3.2&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;&lt;code&gt;ollama ps&lt;/code&gt; の &lt;code&gt;PROCESSOR&lt;/code&gt; 列は、&lt;code&gt;100% GPU&lt;/code&gt; なら GPU に完全ロード、&lt;code&gt;100% CPU&lt;/code&gt; ならシステムメモリに完全ロード、&lt;code&gt;48%/52% CPU/GPU&lt;/code&gt; なら両方に分散していることを示します。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;モデル情報の確認：&lt;/strong&gt;&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;ollama show llama3.2
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;ollama show llama3.2 --modelfile &lt;span style="color:#8b949e;font-style:italic"&gt;# Modelfile&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;ollama show llama3.2 --parameters &lt;span style="color:#8b949e;font-style:italic"&gt;# パラメータ&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;ollama show llama3.2 --template &lt;span style="color:#8b949e;font-style:italic"&gt;# template&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;ollama show llama3.2 --system &lt;span style="color:#8b949e;font-style:italic"&gt;# system message&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;ollama show llama3.2 --license &lt;span style="color:#8b949e;font-style:italic"&gt;# ライセンス&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;script ではモデル名と tag を明示し、デフォルトモデルや &lt;code&gt;latest&lt;/code&gt; の変更で結果が気づかないうちに変わらないようにします。&lt;/p&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/section&gt;</description></item></channel></rss>

@@ -30,7 +30,7 @@ Website: [clarence.tw](https://clarence.tw/)
 
 Requirements:
 
-- Hugo extended `0.163.0` 以上。CI と Netlify は現在 `0.164.0` に固定しています。
+- Hugo `0.170.0` 以上。CI と Netlify は現在 `0.172.0` に固定しています。Hugo は `0.170.0` で extended 版と LibSass を廃止しました。Sass は `npm ci` で入る `sass-embedded`（Dart Sass）でコンパイルするため、Hugo は `npm run dev` / `npm run build` 経由で実行するか、Dart Sass を自分で `PATH` に追加してください。
 - Node.js `24.x`。
 - Go `1.23` 以上。
 
@@ -43,7 +43,7 @@ npm -v
 go version
 ```
 
-macOS / Homebrew で Hugo が `0.163.0` より古い場合は更新します:
+macOS / Homebrew で Hugo が `0.170.0` より古い場合は更新します:
 
 ```bash
 brew upgrade hugo
@@ -89,6 +89,8 @@ npm run theme:update
 - GitHub Pages は生成された `public` directory を `gh-pages` branch に公開します。
 - GitHub Actions が Lighthouse の assertions を実行します。Netlify は同じ Hugo ビルドを使い、現在の Node.js と互換性のない旧 Lighthouse Build Plugin を使用しません。
 - この repository の npm packages の多くは Toha Hugo module から `hugo mod npm pack` で生成されます。Toha の module metadata が更新されていない場合、manual major upgrade は避けます。
+- Theme の npm packages は Hugo が生成する `packages/hugoautogen/package.json`（npm workspace）だけで宣言します。ルートの `package.json` には、このサイト固有の `@fontsource/mulish`、`katex`、`simple-icons`、`sass-embedded` だけを置きます。Theme packages をルートに戻すと、Hugo がルート側の古いバージョンをバンドルしてしまいます。
+- ルートの `flat-cache` override は、theme の ESLint 8 ツールチェーン経由で入る `rimraf` / `glob`（GHSA-c6wh-w8c3-cv3g）を取り除くためのものです。Toha が `flat-cache@3` に依存しない ESLint へ移行したら削除できます。
 - GitHub issue、pull request、commit の title は、change に対応する場合 English Conventional Commits を使います。description は繁體中文で記録します。
 
 ## SEO / AI crawler
@@ -107,7 +109,7 @@ npm run theme:update
 - Install command: `yum install golang -y && npm ci`。
 - Build command: `npm run build`。
 - Output directory: `public`。
-- Required environment variables: `HUGO_VERSION=0.164.0`、`NODE_VERSION=24`、`GO_VERSION=1.23.0`。
+- Required environment variables: `HUGO_VERSION=0.172.0`、`NODE_VERSION=24`、`GO_VERSION=1.23.0`。
 - `vercel.json` で deploy settings、security headers、`gh-pages` ignore command を repository 内に固定します。
 - `static/vercel.json` は `gh-pages` branch に公開されるため、GitHub Pages output が Vercel deployment を起動しても build を skip します。`gh-pages` は静的出力で、`package-lock.json` がないため `npm ci` を実行しません。
 
@@ -117,7 +119,7 @@ npm run theme:update
 - Build command: `npm run build`。Cloudflare Pages は build command の前に `package-lock.json` から dependencies を自動 install します。install まで手動管理したい場合のみ、`SKIP_DEPENDENCY_INSTALL=1` と `npm ci && npm run build` を使います。
 - Output directory: `public`。
 - `.node-version` で Node.js `24` を固定し、Cloudflare Pages の v2 build image が既定の Node.js 18 を使わないようにします。
-- Production と Preview environment variables は揃えます: `HUGO_VERSION=0.164.0`、`GO_VERSION=1.23.0`、`NODE_VERSION=24`、`HUGO_ENV=production`。
+- Production と Preview environment variables は揃えます: `HUGO_VERSION=0.172.0`、`GO_VERSION=1.23.0`、`NODE_VERSION=24`、`HUGO_ENV=production`。
 - Production branch: `master`。
 - Preview branch control: Custom branches を使い、Include `*`、Exclude `gh-pages`。GitHub Pages の static output branch を source として再 build しないようにします。
 

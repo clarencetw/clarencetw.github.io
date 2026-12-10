@@ -30,7 +30,7 @@ Clarence 的個人網站、作品集與技術知識庫。
 
 需求：
 
-- Hugo extended `0.163.0` 或更新版本。CI 與 Netlify 目前固定使用 `0.164.0`。
+- Hugo `0.170.0` 或更新版本。CI 與 Netlify 目前固定使用 `0.172.0`。Hugo 自 `0.170.0` 起不再提供 extended 版與 LibSass；Sass 由 `npm ci` 安裝的 `sass-embedded`（Dart Sass）編譯，所以請透過 `npm run dev` / `npm run build` 執行 Hugo，或自行把 Dart Sass 放進 `PATH`。
 - Node.js `24.x`。
 - Go `1.23` 或更新版本。
 
@@ -43,7 +43,7 @@ npm -v
 go version
 ```
 
-macOS / Homebrew 如果 Hugo 版本低於 `0.163.0`，先更新 Hugo：
+macOS / Homebrew 如果 Hugo 版本低於 `0.170.0`，先更新 Hugo：
 
 ```bash
 brew upgrade hugo
@@ -89,6 +89,8 @@ npm run theme:update
 - GitHub Pages 會將產出的 `public` directory 發佈到 `gh-pages` branch。
 - GitHub Actions 會執行 Lighthouse assertions。Netlify 使用相同的 Hugo 建置流程，移除與目前 Node.js 版本不相容的舊 Lighthouse Build Plugin。
 - 這個 repository 的多數 npm packages 由 Toha Hugo module 透過 `hugo mod npm pack` 產生；除非 Toha module metadata 已更新，不建議手動升級 major version，避免和 theme 需求衝突。
+- Theme 的 npm packages 只宣告在 Hugo 產生的 `packages/hugoautogen/package.json`（npm workspace）；根目錄 `package.json` 只列本站自己需要的 `@fontsource/mulish`、`katex`、`simple-icons` 與 `sass-embedded`。不要把 theme packages 複製回根目錄，否則 Hugo 會打包到根目錄的舊版本。
+- 根目錄的 `flat-cache` override 用來移除 theme 的 ESLint 8 開發工具鏈帶進來的 `rimraf` / `glob`（GHSA-c6wh-w8c3-cv3g）；Toha 升級到不依賴 `flat-cache@3` 的 ESLint 後即可移除。
 - GitHub issue、pull request 與 commit title 如果對應到一個變更，應使用英文 Conventional Commits；description 使用繁體中文，方便日後回看脈絡。
 
 ## SEO / AI crawler
@@ -107,7 +109,7 @@ npm run theme:update
 - Install command：`yum install golang -y && npm ci`。
 - Build command：`npm run build`。
 - Output directory：`public`。
-- 必要 environment variables：`HUGO_VERSION=0.164.0`、`NODE_VERSION=24`、`GO_VERSION=1.23.0`。
+- 必要 environment variables：`HUGO_VERSION=0.172.0`、`NODE_VERSION=24`、`GO_VERSION=1.23.0`。
 - `vercel.json` 會在 repository 內固定 deploy settings、security headers 與 `gh-pages` ignore command。
 - `static/vercel.json` 會被發佈到 `gh-pages` branch，讓 Vercel 如果被 GitHub Pages 輸出 branch 觸發，也會直接 skip build。`gh-pages` 是靜態輸出物，沒有 `package-lock.json`，不應執行 `npm ci`。
 
@@ -117,7 +119,7 @@ npm run theme:update
 - Build command：`npm run build`。Cloudflare Pages 會先依照 `package-lock.json` 自動安裝 dependencies；如果要手動控制安裝流程，才改用 `SKIP_DEPENDENCY_INSTALL=1` 搭配 `npm ci && npm run build`。
 - Output directory：`public`。
 - `.node-version` 會固定 Node.js `24`，避免 Cloudflare Pages 使用 v2 build image 預設的 Node.js 18。
-- Production 與 Preview environment variables 應保持一致：`HUGO_VERSION=0.164.0`、`GO_VERSION=1.23.0`、`NODE_VERSION=24`、`HUGO_ENV=production`。
+- Production 與 Preview environment variables 應保持一致：`HUGO_VERSION=0.172.0`、`GO_VERSION=1.23.0`、`NODE_VERSION=24`、`HUGO_ENV=production`。
 - Production branch：`master`。
 - Preview branch control：使用 Custom branches；Include `*`，Exclude `gh-pages`，避免 GitHub Pages 的靜態輸出 branch 被 Cloudflare 當成原始碼重新 build。
 

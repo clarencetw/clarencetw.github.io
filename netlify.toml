@@ -7,7 +7,7 @@
 [context.production.environment]
   HUGO_ENABLEGITINFO = "true"
   HUGO_ENV           = "production"
-  HUGO_VERSION       = "0.164.0"
+  HUGO_VERSION       = "0.172.0"
   NODE_VERSION       = "24"
 
 [context.split1]
@@ -15,21 +15,21 @@
 
   [context.split1.environment]
     HUGO_ENV     = "production"
-    HUGO_VERSION = "0.164.0"
+    HUGO_VERSION = "0.172.0"
     NODE_VERSION = "24"
 
 [context.deploy-preview]
   command = "npm ci && npm run build:future -- -b $DEPLOY_PRIME_URL"
 
   [context.deploy-preview.environment]
-    HUGO_VERSION = "0.164.0"
+    HUGO_VERSION = "0.172.0"
     NODE_VERSION = "24"
 
 [context.branch-deploy]
   command = "npm ci && npm run build -- -b $DEPLOY_PRIME_URL"
 
   [context.branch-deploy.environment]
-    HUGO_VERSION = "0.164.0"
+    HUGO_VERSION = "0.172.0"
     NODE_VERSION = "24"
 
 [context.next.environment]

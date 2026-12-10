@@ -13,7 +13,7 @@ categories: ["Portfolio", "Engineering"]
 
 自 2023 年起，我以 Operator 的角色規劃與維運 Proxmox VE、Proxmox Backup Server（PBS）、GPU server 與 On-prem infrastructure，承載 internal services、AI runtime workload，並負責整體的 backup strategy。
 
-這篇不是安裝教學，而是整理我在這類中小型地端環境裡比較在意的規劃原則，以及維運時實際踩過、也在 [blog](https://blog.clarence.tw/) 記錄過的問題。文中不會提到任何主機名稱、IP、網段配置或資安細節；涉及設定建議的地方，都是一般性的做法，並以 Proxmox 官方文件為準。
+這篇不是安裝教學，而是整理我在這類中小型地端環境裡比較在意的規劃原則，以及維運時實際踩過、也在 [blog](https://blog.clarence.tw/) 記錄過的問題。文中不會提到任何主機名稱、IP、網段規劃或資安細節；涉及設定建議的地方，都是一般性的做法，並以 Proxmox 官方文件為準。
 
 ## 背景與需求
 

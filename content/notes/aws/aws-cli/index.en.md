@@ -1,7 +1,7 @@
 ---
 title: AWS CLI Quick Reference
 description: AWS CLI setup, profiles, S3, EC2, and IAM commands.
-lastmod: 2026-07-11T00:00:00+08:00
+lastmod: 2026-12-11T00:00:00+08:00
 weight: 120
 menu:
   notes:
@@ -16,6 +16,8 @@ menu:
 **Last reviewed: July 11, 2026**
 
 This is a general command reference, not a version-pinned runbook. Check the installed version, current official documentation, and the target account, host, and path before use. Commands that deploy, destroy, delete, prune, sync, upgrade, or change system settings can cause cost, downtime, or data loss; preview changes and back up where appropriate.
+
+This English page is a condensed version. The [Traditional Chinese page]({{< ref path="/notes/aws/aws-cli" lang="zh-tw" >}}) is the full reference.
 
 {{< /note >}}
 

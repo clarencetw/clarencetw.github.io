@@ -1,7 +1,7 @@
 ---
-title: Docker 常用指令速查：image、container、Compose 與 build
+title: Docker 常用指令速查：image、container、Compose 與清理
 description: 整理 docker run、ps、exec、logs、build、compose 與 prune 等常用指令，附埠對應、掛載、--rm 自動清除與 Dockerfile 範例。
-lastmod: 2026-07-11T00:00:00+08:00
+lastmod: 2026-12-11T00:00:00+08:00
 weight: 410
 menu:
   notes:
@@ -13,7 +13,7 @@ menu:
 
 {{< note title="版本與安全範圍" >}}
 
-**最後檢視：2026-07-11**
+**最後檢視：2026-07-11；2026-12-11 修正部分指令、用語與風險標示**
 
 這是通用指令速查，不是綁定特定版本的完整 runbook。執行前請確認工具版本、目前官方文件、帳號／主機／路徑等目標；涉及 deploy、destroy、delete、prune、sync、upgrade 或系統設定變更的指令，可能造成費用、停機或資料遺失，請先預覽差異並視需要備份。
 
@@ -66,7 +66,7 @@ docker run -d -p 127.0.0.1:8080:80 nginx  # 只綁定本機
 
 # 掛載目錄
 docker run -d -v /host/path:/container/path nginx
-docker run -d -v $(pwd):/app node      # 掛載當前目錄
+docker run -d -v $(pwd):/app node      # 掛載目前目錄
 
 # 環境變數
 docker run -d -e ENV_VAR=value nginx
@@ -79,7 +79,7 @@ docker run -d --name my-nginx nginx
 **容器管理：**
 ```bash
 # 列出容器
-docker ps                              # 運行中的容器
+docker ps                              # 執行中的容器
 docker ps -a                           # 所有容器
 docker container ls
 
@@ -95,7 +95,7 @@ docker restart container_id
 # 移除容器
 docker rm container_id
 docker rm my-nginx
-docker rm -f container_id              # 強制移除運行中的容器
+docker rm -f container_id              # 強制移除執行中的容器
 
 # 清理停止的容器
 docker container prune
@@ -107,19 +107,19 @@ docker container prune
 {{< note title="容器互動與除錯" >}}
 
 ```bash
-# 進入運行中的容器
+# 進入執行中的容器
 docker exec -it container_id bash
 docker exec -it my-nginx sh
 
-# 查看容器日誌
+# 查看容器 log
 docker logs container_id
-docker logs -f container_id             # 即時查看日誌
+docker logs -f container_id             # 即時查看 log
 docker logs --tail 100 container_id     # 查看最後 100 行
 
 # 查看容器資訊
 docker inspect container_id
 docker stats container_id               # 即時資源使用情況
-docker top container_id                 # 容器內程序
+docker top container_id                 # 容器內的行程
 
 # 複製檔案
 docker cp file.txt container_id:/path/  # 複製到容器
@@ -143,13 +143,13 @@ docker compose up --build               # 重新建置映像檔
 
 # 停止服務
 docker compose down
-docker compose down -v                  # 同時移除 volumes
+docker compose down -v                  # ⚠️ 同時移除 volumes，資料無法復原
 docker compose stop
 
 # 查看服務狀態
 docker compose ps
 docker compose logs
-docker compose logs -f service_name     # 查看特定服務日誌
+docker compose logs -f service_name     # 查看特定服務的 log
 
 # 執行指令
 docker compose exec service_name bash
@@ -159,6 +159,8 @@ docker compose run service_name command
 docker compose restart
 docker compose restart service_name
 ```
+
+`down -v` 會刪除 volume 內的資料，只在資料可以丟棄時使用。
 
 **範例 docker-compose.yml：**
 ```yaml
@@ -236,10 +238,10 @@ docker network ls
 docker network create my-network
 docker network create --driver bridge my-bridge
 
-# 連接容器到網路
+# 將容器連上網路
 docker network connect my-network container_id
 
-# 中斷網路連接
+# 中斷網路連線
 docker network disconnect my-network container_id
 
 # 查看網路詳細資訊
@@ -295,7 +297,7 @@ docker system df
 # 清理未使用的資源
 docker system prune                     # 清理停止的容器、未使用的網路、懸置映像檔與建置快取
 docker system prune -a                  # 包含未使用的映像檔
-docker system prune -a --volumes        # 再加上未使用的匿名資料卷
+docker system prune -a --volumes        # ⚠️ 再加上未使用的匿名資料卷，資料無法復原
 
 # 分別清理
 docker container prune                  # 清理停止的容器
@@ -304,12 +306,14 @@ docker image prune -a                   # 清理所有未使用的映像檔
 docker network prune                    # 清理未使用的網路
 docker volume prune                     # 清理未使用的匿名資料卷
 
-# 強制移除所有容器
+# ⚠️ 強制移除這台主機上的所有容器（包含執行中的）
 docker rm -f $(docker ps -aq)
 
-# 移除所有映像檔
+# ⚠️ 移除這台主機上的所有映像檔
 docker rmi -f $(docker images -q)
 ```
+
+共用的 build 主機在清理前，先用 `docker system df` 確認磁碟用量，並確認沒有其他人還在使用這些資源。最後兩個指令會影響整台主機，不要在共用或正式環境主機上執行。
 
 {{< /note >}}
 
@@ -320,18 +324,18 @@ docker rmi -f $(docker images -q)
 # 登入 Registry
 docker login
 docker login registry.example.com
-echo "$REGISTRY_PASSWORD" | docker login -u username --password-stdin registry.example.com  # 避免密碼留在 shell 歷史與程序列表
+echo "$REGISTRY_PASSWORD" | docker login -u username --password-stdin registry.example.com  # 避免密碼留在 shell 歷史紀錄與行程清單
 
 # 標記映像檔
 docker tag my-app:latest registry.example.com/my-app:latest
-docker tag my-app:latest harbor.company.com/project/my-app:v1.0
+docker tag my-app:latest harbor.example.com/project/my-app:v1.0
 
 # 推送映像檔
 docker push registry.example.com/my-app:latest
-docker push harbor.company.com/project/my-app:v1.0
+docker push harbor.example.com/project/my-app:v1.0
 
 # 從私有 Registry 拉取
-docker pull harbor.company.com/project/my-app:v1.0
+docker pull harbor.example.com/project/my-app:v1.0
 
 # 登出
 docker logout

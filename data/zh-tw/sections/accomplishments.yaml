@@ -53,8 +53,6 @@ groups:
         courseOverview: |-
           已完成並通過 **NSE 1** 與 **NSE 2** 評量，取得兩項認證。證明具備網路威脅與安全上網基礎知識，並理解主要資安產品類型及 Fortinet 解決方案的定位。
         references:
-          - label: 官方課程指南
-            url: "https://www.fortinet.com/content/dam/fortinet/assets/training/NSE-End-User-Guide.pdf"
           - label: Fortinet Training
             url: "https://www.fortinet.com/training-certification"
 

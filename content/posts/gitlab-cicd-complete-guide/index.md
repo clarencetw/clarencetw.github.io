@@ -1,18 +1,18 @@
 ---
-title: GitLab CI/CD 完整配置指南：Runner、.gitlab-ci.yml、Harbor 與多環境部署
+title: GitLab CI/CD 完整設定指南：Runner、.gitlab-ci.yml、Harbor 與多環境部署
 date: 2024-01-30T15:00:00+08:00
 lastmod: 2026-07-11T00:00:00+08:00
-description: GitLab CI/CD 實務配置：Runner 部署與 config.toml、.gitlab-ci.yml 範例、Harbor 私有映像倉庫、多環境部署、快取與常見問題排除。
+description: GitLab CI/CD 實務設定：Runner 部署與 config.toml、.gitlab-ci.yml 範例、Harbor 私有映像倉庫、多環境部署、快取與常見問題排除。
 menu:
   sidebar:
-    name: GitLab CI/CD 完整配置指南
+    name: GitLab CI/CD 完整設定指南
     identifier: gitlab-cicd-complete-guide
     weight: 40
 tags: ["GitLab", "CI/CD", "DevOps", "Docker", "Automation"]
 categories: ["DevOps", "Automation"]
 ---
 
-在企業 DevOps 實踐中，我負責建置和維護 GitLab CI/CD 流程，涵蓋從程式碼提交到生產部署的完整自動化。這篇文章將分享 GitLab CI/CD 的基礎配置經驗。
+在企業 DevOps 實踐中，我負責建置和維護 GitLab CI/CD 流程，涵蓋從程式碼提交到正式環境部署的完整自動化。這篇文章將分享 GitLab CI/CD 的基礎設定經驗。
 
 > **2026-07-11 檢視：**本文範例已改用 GitLab Runner authentication token、Node.js 24 LTS 與 Docker 29.6.1。版本與安全預設仍會變動；正式環境請先核對 [GitLab Runner 註冊文件](https://docs.gitlab.com/runner/register/)、[Node.js release status](https://nodejs.org/en/about/previous-releases) 與 [Docker Engine release notes](https://docs.docker.com/engine/release-notes/29/)，並將 image 鎖定到團隊驗證過的版本或 digest。
 
@@ -22,7 +22,7 @@ categories: ["DevOps", "Automation"]
 
 先在 GitLab 的 project、group 或 Admin Area 建立 runner，設定 tags、protected scope 等屬性，再取得以 `glrt-` 開頭的 runner authentication token。舊的 registration token 流程已 deprecated，且可能已被 GitLab instance 停用；不要再把 `--registration-token` 當成新 runner 的預設做法。
 
-**自建 Runner 配置：**
+**自建 Runner 設定：**
 ```bash
 # 安裝 GitLab Runner
 curl -L "https://packages.gitlab.com/install/repositories/runner/gitlab-runner/script.deb.sh" | sudo bash
@@ -32,17 +32,17 @@ sudo apt-get install gitlab-runner
 export RUNNER_AUTHENTICATION_TOKEN="glrt-REDACTED"
 sudo gitlab-runner register \
   --non-interactive \
-  --url "https://gitlab.company.com/" \
+  --url "https://gitlab.example.com/" \
   --token "$RUNNER_AUTHENTICATION_TOKEN" \
   --executor "docker" \
   --docker-image "alpine:3.23"
 ```
 
-Authentication token 是 secret；不要寫入 repository、CI log 或共用筆記。Runner 註冊後，token 會保存在 runner host 的 `config.toml`，應限制該檔案與主機的存取權限。
+Authentication token 是 secret；不要寫入 repository、CI log 或共用筆記。Runner 註冊後，token 會儲存在 runner host 的 `config.toml`，應限制該檔案與主機的存取權限。
 
 `config.toml` 完整設定項目、Docker-in-Docker 風險與常用 CI/CD 變數，整理在 [GitLab Runner config.toml 設定與常用 CI/CD 變數]({{< ref "/notes/gitlab/runner-config" >}})。
 
-**Docker-in-Docker 配置：**
+**Docker-in-Docker 設定：**
 ```toml
 # /etc/gitlab-runner/config.toml
 concurrent = 4
@@ -53,7 +53,7 @@ check_interval = 0
 
 [[runners]]
   name = "docker-runner"
-  url = "https://gitlab.company.com/"
+  url = "https://gitlab.example.com/"
   token = "glrt-REDACTED"
   executor = "docker"
   [runners.custom_build_dir]
@@ -72,9 +72,11 @@ check_interval = 0
     shm_size = 0
 ```
 
+下方的 Docker-in-Docker job 需要 Docker executor 設定 `privileged = true` 並掛載 `/certs/client` volume。Privileged runner 的攻擊面比較大：job 幾乎等同取得 runner 主機的 root 權限，請只開放給可信任的專案與使用者，或改用不需要 privileged 的 image build 方式。
+
 ## .gitlab-ci.yml 基礎範例
 
-### 簡單的 Node.js 專案配置
+### 簡單的 Node.js 專案設定
 
 ```yaml
 # .gitlab-ci.yml
@@ -91,7 +93,7 @@ cache:
   paths:
     - node_modules/
 
-# 安裝依賴
+# 安裝相依套件
 before_script:
   - npm ci
 
@@ -145,11 +147,11 @@ deploy:staging:
 
 我們使用 Harbor 作為私有 Docker 映像倉庫，提供安全且高效的映像管理。
 
-**Harbor 基本配置：**
+**Harbor 基本設定：**
 ```yaml
 # 使用 Harbor 作為映像倉庫
 variables:
-  HARBOR_REGISTRY: "harbor.company.com"
+  HARBOR_REGISTRY: "harbor.example.com"
   HARBOR_PROJECT: "myproject"
   IMAGE_NAME: "$HARBOR_REGISTRY/$HARBOR_PROJECT/myapp"
 
@@ -237,7 +239,7 @@ deploy:production:
 
 ## Docker 整合
 
-### Dockerfile 最佳實踐
+### Dockerfile 最佳實務
 
 ```dockerfile
 # 多階段建置
@@ -285,12 +287,12 @@ services:
 ```
 
 
-## 基礎優化技巧
+## 基礎最佳化技巧
 
 ### 快取設定
 
 ```yaml
-# 簡單的快取配置
+# 簡單的快取設定
 cache:
   paths:
     - node_modules/
@@ -337,11 +339,11 @@ sudo systemctl restart gitlab-runner
 
 ## 結語
 
-GitLab CI/CD 是一個實用的 DevOps 工具，透過簡單的配置就能建立基礎的自動化部署流程。關鍵在於：
+GitLab CI/CD 是一個實用的 DevOps 工具，透過簡單的設定就能建立基礎的自動化部署流程。關鍵在於：
 
 1. **簡單開始**：從基礎的測試、建置、部署開始
 2. **Harbor 整合**：使用私有映像倉庫確保安全性
-3. **逐步優化**：根據需求逐步加入更多功能
-4. **模組化設計**：使用 extends 減少重複配置
+3. **逐步最佳化**：根據需求逐步加入更多功能
+4. **模組化設計**：使用 extends 減少重複設定
 
-從簡單的配置開始，逐步建立適合團隊的 CI/CD 流程，可以有效提升開發效率。
+從簡單的設定開始，逐步建立適合團隊的 CI/CD 流程，可以有效提升開發效率。

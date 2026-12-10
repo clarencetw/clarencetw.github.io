@@ -140,6 +140,18 @@ params:
     notes:
       enable: true
 
+    # Unused theme features. The theme only strips a feature from the JS bundle
+    # when it is listed here with `enable: false`; an omitted feature is still
+    # bundled (Mermaid, KaTeX, Plyr, and PDF.js add several MB).
+    flowchart:
+      enable: false
+    math:
+      enable: false
+    videoPlayer:
+      enable: false
+    embedpdf:
+      enable: false
+
     # Enable comment feature. There, should be only one of them.
     comment:
       enable: true
@@ -160,7 +172,7 @@ params:
     analytics:
       # Production analytics is managed by the serving platform. Keep theme-level
       # analytics disabled so the site does not load duplicate trackers.
-      enabled: false
+      enable: false
 
     # Enable Support
     support:

@@ -71,7 +71,7 @@ skills:
 
   - name: Go 語言
     logo: /images/sections/skills/brands/go.svg
-    summary: "使用 Go 開發高效能 Network application、Server software 與 Microservices，特別適合併發處理。"
+    summary: "使用 Go 開發高效能 Network application、Server software 與 Microservices，特別適合並行處理。"
     url: "https://go.dev/"
     categories: ["language"]
 
@@ -213,7 +213,7 @@ skills:
 
   - name: Nginx
     logo: /images/sections/skills/brands/nginx.svg
-    summary: "Web server / reverse proxy 配置與管理，用於 load balancing、TLS termination 與高流量 Web service 部署。"
+    summary: "Web server / reverse proxy 設定與管理，用於 load balancing、TLS termination 與高流量 Web service 部署。"
     url: "https://nginx.org/"
     categories: ["devops", "others"]
 

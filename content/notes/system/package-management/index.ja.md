@@ -1,7 +1,7 @@
 ---
 title: パッケージ管理コマンド
 description: Homebrew、APT、DNF、YUM など package manager の基本操作。
-lastmod: 2026-07-11T00:00:00+08:00
+lastmod: 2026-12-11T00:00:00+08:00
 weight: 310
 menu:
   notes:
@@ -16,6 +16,8 @@ menu:
 **最終確認：2026年7月11日**
 
 これは一般的な command reference であり、特定 version に固定した完全な runbook ではありません。実行前に installed version、最新の公式ドキュメント、対象 account／host／path を確認してください。deploy、destroy、delete、prune、sync、upgrade、system setting の変更は、費用、停止、data loss につながる可能性があります。差分を事前確認し、必要に応じて backup を取得してください。
+
+この日本語ページは要約版です。完全な内容は[繁体字中国語版]({{< ref path="/notes/system/package-management" lang="zh-tw" >}})を参照してください。
 
 {{< /note >}}
 

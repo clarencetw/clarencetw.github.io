@@ -38,7 +38,7 @@ pdftoppm -png -r 150 output/pdf/clarence-lin-resume-en.pdf tmp/pdfs/resume-en/pa
 
 ## 2023 Legacy PDF Provenance
 
-The superseded 2023 English PDF can be traced to [public Gist revision `0e9ea565`](https://gist.github.com/clarencetw/dbe9d6fac5e716b9d602b6d41b11d541/0e9ea565e0a7877bfe32d8f68c852cac09e51139), committed at `2023-01-16T13:43:46Z`.
+The superseded 2023 English PDF can be traced to revision `0e9ea565e0a7877bfe32d8f68c852cac09e51139` of [this public Gist](https://gist.github.com/clarencetw/dbe9d6fac5e716b9d602b6d41b11d541), committed at `2023-01-16T13:43:46Z`.
 
 Evidence:
 

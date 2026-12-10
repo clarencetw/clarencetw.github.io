@@ -53,8 +53,6 @@ groups:
         courseOverview: |-
           **NSE 1** と **NSE 2** の評価に合格し、両認定を取得。サイバー脅威と安全なオンライン行動、主要セキュリティ製品の役割、Fortinet ソリューションの基礎知識を証明しています。
         references:
-          - label: 公式プログラムガイド
-            url: "https://www.fortinet.com/content/dam/fortinet/assets/training/NSE-End-User-Guide.pdf"
           - label: Fortinet Training
             url: "https://www.fortinet.com/training-certification"
 

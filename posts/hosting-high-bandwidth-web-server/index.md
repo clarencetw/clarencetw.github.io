@@ -12,7 +12,7 @@ language: "zh-tw"
 
 對大量站台來說，最重要的是讓日常維運可以被標準化。每一次更新、憑證、設定調整或異常告警，都不能只靠人工記憶處理，否則規模一大就會變成風險。
 
-### CloudFlare 30 天的數據 
+### Cloudflare 30 天的統計數字 
 
 可以由下圖看到月流量統計
 - Requests 約 1900 萬
@@ -27,7 +27,7 @@ language: "zh-tw"
 
 ### Monitoring 先於人工巡檢
 
-大量網站環境不能只靠人工打開頁面檢查。比較有效的做法是把系統資源、Web server 狀態、憑證、DNS、HTTP response、error rate 與流量趨勢納入 monitoring，讓異常先變成可見訊號。
+大量網站環境不能只靠人工開啟頁面檢查。比較有效的做法是把系統資源、Web server 狀態、憑證、DNS、HTTP response、error rate 與流量趨勢納入 monitoring，讓異常先變成可見訊號。
 
 Monitoring 的價值不只是告警，而是讓維運人員可以判斷問題是 application、network、CDN、DNS、storage，還是 upstream service 造成。
 

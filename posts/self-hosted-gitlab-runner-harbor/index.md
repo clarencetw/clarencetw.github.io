@@ -10,7 +10,7 @@ language: "zh-tw"
 
 自 2022 年起，我以 Operator 的角色建置與維護 Self-hosted GitLab、GitLab Runner、Harbor registry 與 CI/CD workflow，把 source code、container image 與 deployment 串在同一條流程上。
 
-這篇不是設定教學。`.gitlab-ci.yml`、Runner 部署與多環境部署的範例整理在 [GitLab CI/CD 完整配置指南](https://clarence.tw/posts/gitlab-cicd-complete-guide/)，`config.toml` 的設定項目與常用變數整理在 [GitLab Runner config.toml 設定與常用 CI/CD 變數](https://clarence.tw/notes/gitlab/runner-config/)。這裡想談的是另一面：為什麼要自己養這套系統、各元件怎麼接，以及跑了幾年之後真正花時間的地方。文中提到的問題，都附上我當時寫在 [blog.clarence.tw](https://blog.clarence.tw/) 的紀錄。
+這篇不是設定教學。`.gitlab-ci.yml`、Runner 部署與多環境部署的範例整理在 [GitLab CI/CD 完整設定指南](https://clarence.tw/posts/gitlab-cicd-complete-guide/)，`config.toml` 的設定項目與常用變數整理在 [GitLab Runner config.toml 設定與常用 CI/CD 變數](https://clarence.tw/notes/gitlab/runner-config/)。這裡想談的是另一面：為什麼要自己養這套系統、各元件怎麼接，以及跑了幾年之後真正花時間的地方。文中提到的問題，都附上我當時寫在 [blog.clarence.tw](https://blog.clarence.tw/) 的紀錄。
 
 ## 為什麼考慮自架
 
@@ -36,7 +36,7 @@ GitLab.com 與各家雲端 registry 都很成熟，自架不是預設答案。�
 
 Registry 也不一定只有一個。2021 年我寫過一篇用 [Jib 與 Gradle 在 GitLab CI 把 image 同時推到 GitLab Container Registry、Azure Container Registry 與 Amazon ECR](https://blog.clarence.tw/2021/07/25/java-jib-gradle-uses-gitlab-ci-cd-to-automatically-upload-docker-to-gitlab-container-registry-azure-container-registry-and-amazon-elastic-container-registry/) 的紀錄，當時為了 ECR 的登入流程，還另外做了一個帶 AWS CLI 與 credential helper 的 build image。每多一個 registry，就多一組認證方式與失效的可能。
 
-## Runner 的配置策略
+## Runner 的設定策略
 
 Runner 是 CI/CD 裡最常被調整的一塊。規劃時有幾個通用原則：
 
@@ -76,7 +76,7 @@ Image 只會越堆越多，Harbor 提供幾個工具可以管理：
 
 ### 備份：分清楚備份的是什麼
 
-2023 年我寫過一個 [用 GitLab API 把帳號下所有 project clone 下來的 Bash 腳本](https://blog.clarence.tw/2023/11/12/%e5%a6%82%e4%bd%95%e5%82%99%e4%bb%bd%e6%95%b4%e5%80%8b-gitlab-%e6%89%80%e6%9c%89%e5%b0%88%e6%a1%88/)，起因是同事需要一次取得所有 repository。這類腳本適合拿來搬移或保留一份程式碼副本，但它只有 Git repository，不包含 issue、merge request、CI/CD 設定等資料。
+2023 年我寫過一個 [用 GitLab API 把帳號下所有 project clone 下來的 Bash script](https://blog.clarence.tw/2023/11/12/%e5%a6%82%e4%bd%95%e5%82%99%e4%bb%bd%e6%95%b4%e5%80%8b-gitlab-%e6%89%80%e6%9c%89%e5%b0%88%e6%a1%88/)，起因是同事需要一次取得所有 repository。這類 script 適合拿來搬移或保留一份程式碼副本，但它只有 Git repository，不包含 issue、merge request、CI/CD 設定等資料。
 
 完整的 GitLab 備份仍要靠官方的備份流程。另外，依照 [GitLab 備份文件](https://docs.gitlab.com/administration/backup_restore/backup_gitlab/)，備份任務不會包含設定檔，Linux package 安裝至少要另外備份 `/etc/gitlab/gitlab-secrets.json` 與 `/etc/gitlab/gitlab.rb`，而且不要和資料備份放在一起。少了 secrets 檔，資料庫裡加密的資料就無法還原。
 

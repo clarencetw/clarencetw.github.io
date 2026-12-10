@@ -172,7 +172,7 @@ script:
   - docker push "$CI_REGISTRY_IMAGE:$CI_COMMIT_SHORT_SHA"
 ```
 
-`CI_REGISTRY_PASSWORD` 與 `CI_JOB_TOKEN` 相同，job 結束就失效；需要長期存取請改用 deploy token。推送到 Harbor 則需要自行建立 masked CI/CD variables 保存 robot account 帳密。
+`CI_REGISTRY_PASSWORD` 與 `CI_JOB_TOKEN` 相同，job 結束就失效；需要長期存取請改用 deploy token。推送到 Harbor 則需要自行建立 masked CI/CD variables 儲存 robot account 帳密。
 
 ## 常用 gitlab-runner 指令
 
@@ -247,4 +247,4 @@ deploy:
     - if: $CI_COMMIT_TAG                       # 只在 tag pipeline 部署
 ```
 
-延伸閱讀：完整的 `.gitlab-ci.yml`、Harbor 與多環境部署範例，請參考 [GitLab CI/CD 完整配置指南](https://clarence.tw/posts/gitlab-cicd-complete-guide/)。
+延伸閱讀：完整的 `.gitlab-ci.yml`、Harbor 與多環境部署範例，請參考 [GitLab CI/CD 完整設定指南](https://clarence.tw/posts/gitlab-cicd-complete-guide/)。

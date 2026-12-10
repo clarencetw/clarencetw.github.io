@@ -1,4 +1,44 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Notes on Clarence | Backend, AI, DevOps, Infrastructure</title><link>https://clarence.tw/en/notes/</link><description>Recent content in Notes on Clarence | Backend, AI, DevOps, Infrastructure</description><generator>Hugo -- gohugo.io</generator><language>en</language><lastBuildDate>Mon, 26 Oct 2026 00:00:00 +0800</lastBuildDate><atom:link href="https://clarence.tw/en/notes/index.xml" rel="self" type="application/rss+xml"/><item><title>Ollama Commands and Settings: Model Management, Deleting Models, and Environment Variables</title><link>https://clarence.tw/en/notes/llm/ollama-setup/</link><pubDate>Mon, 26 Oct 2026 00:00:00 +0800</pubDate><guid>https://clarence.tw/en/notes/llm/ollama-setup/</guid><description>&lt;section class="note-card " aria-labelledby="note-section-version-and-safety-scope-2"&gt;
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Notes on Clarence | Backend, AI, DevOps, Infrastructure</title><link>https://clarence.tw/en/notes/</link><description>Recent content in Notes on Clarence | Backend, AI, DevOps, Infrastructure</description><generator>Hugo -- gohugo.io</generator><language>en</language><lastBuildDate>Fri, 11 Dec 2026 00:00:00 +0800</lastBuildDate><atom:link href="https://clarence.tw/en/notes/index.xml" rel="self" type="application/rss+xml"/><item><title>AWS CLI Quick Reference</title><link>https://clarence.tw/en/notes/aws/aws-cli/</link><pubDate>Fri, 11 Dec 2026 00:00:00 +0800</pubDate><guid>https://clarence.tw/en/notes/aws/aws-cli/</guid><description>&lt;section class="note-card " aria-labelledby="note-section-version-and-safety-scope-2"&gt;
+&lt;div class="item"&gt;
+&lt;h2 class="note-title" id="note-section-version-and-safety-scope-2"&gt;&lt;span&gt;Version and safety scope&lt;/span&gt;&lt;/h2&gt;
+&lt;div class="card"&gt;
+&lt;div class="card-body"&gt;&lt;p&gt;&lt;strong&gt;Last reviewed: July 11, 2026&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;This is a general command reference, not a version-pinned runbook. Check the installed version, current official documentation, and the target account, host, and path before use. Commands that deploy, destroy, delete, prune, sync, upgrade, or change system settings can cause cost, downtime, or data loss; preview changes and back up where appropriate.&lt;/p&gt;
+&lt;p&gt;This English page is a condensed version. The &lt;a href="https://clarence.tw/notes/aws/aws-cli/" target="_blank" rel="noopener"&gt;Traditional Chinese page&lt;/a&gt; is the full reference.&lt;/p&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/section&gt;</description></item><item><title>macOS Administration Commands</title><link>https://clarence.tw/en/notes/mac/launchpad/</link><pubDate>Fri, 11 Dec 2026 00:00:00 +0800</pubDate><guid>https://clarence.tw/en/notes/mac/launchpad/</guid><description>&lt;section class="note-card " aria-labelledby="note-section-version-and-safety-scope-2"&gt;
+&lt;div class="item"&gt;
+&lt;h2 class="note-title" id="note-section-version-and-safety-scope-2"&gt;&lt;span&gt;Version and safety scope&lt;/span&gt;&lt;/h2&gt;
+&lt;div class="card"&gt;
+&lt;div class="card-body"&gt;&lt;p&gt;&lt;strong&gt;Last reviewed: July 11, 2026&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;This is a general command reference, not a version-pinned runbook. Check the installed version, current official documentation, and the target account, host, and path before use. Commands that deploy, destroy, delete, prune, sync, upgrade, or change system settings can cause cost, downtime, or data loss; preview changes and back up where appropriate.&lt;/p&gt;
+&lt;p&gt;This English page is a condensed version. The &lt;a href="https://clarence.tw/notes/mac/launchpad/" target="_blank" rel="noopener"&gt;Traditional Chinese page&lt;/a&gt; is the full reference.&lt;/p&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/section&gt;</description></item><item><title>Package Management Commands</title><link>https://clarence.tw/en/notes/system/package-management/</link><pubDate>Fri, 11 Dec 2026 00:00:00 +0800</pubDate><guid>https://clarence.tw/en/notes/system/package-management/</guid><description>&lt;section class="note-card " aria-labelledby="note-section-version-and-safety-scope-2"&gt;
+&lt;div class="item"&gt;
+&lt;h2 class="note-title" id="note-section-version-and-safety-scope-2"&gt;&lt;span&gt;Version and safety scope&lt;/span&gt;&lt;/h2&gt;
+&lt;div class="card"&gt;
+&lt;div class="card-body"&gt;&lt;p&gt;&lt;strong&gt;Last reviewed: July 11, 2026&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;This is a general command reference, not a version-pinned runbook. Check the installed version, current official documentation, and the target account, host, and path before use. Commands that deploy, destroy, delete, prune, sync, upgrade, or change system settings can cause cost, downtime, or data loss; preview changes and back up where appropriate.&lt;/p&gt;
+&lt;p&gt;This English page is a condensed version. The &lt;a href="https://clarence.tw/notes/system/package-management/" target="_blank" rel="noopener"&gt;Traditional Chinese page&lt;/a&gt; is the full reference.&lt;/p&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/section&gt;</description></item><item><title>System Administration Commands</title><link>https://clarence.tw/en/notes/system/system-commands/</link><pubDate>Fri, 11 Dec 2026 00:00:00 +0800</pubDate><guid>https://clarence.tw/en/notes/system/system-commands/</guid><description>&lt;section class="note-card " aria-labelledby="note-section-version-and-safety-scope-2"&gt;
+&lt;div class="item"&gt;
+&lt;h2 class="note-title" id="note-section-version-and-safety-scope-2"&gt;&lt;span&gt;Version and safety scope&lt;/span&gt;&lt;/h2&gt;
+&lt;div class="card"&gt;
+&lt;div class="card-body"&gt;&lt;p&gt;&lt;strong&gt;Last reviewed: July 11, 2026&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;This is a general command reference, not a version-pinned runbook. Check the installed version, current official documentation, and the target account, host, and path before use. Commands that deploy, destroy, delete, prune, sync, upgrade, or change system settings can cause cost, downtime, or data loss; preview changes and back up where appropriate.&lt;/p&gt;
+&lt;p&gt;This English page is a condensed version. The &lt;a href="https://clarence.tw/notes/system/system-commands/" target="_blank" rel="noopener"&gt;Traditional Chinese page&lt;/a&gt; is the full reference.&lt;/p&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/section&gt;</description></item><item><title>Ollama Commands and Settings: Model Management, Deleting Models, and Environment Variables</title><link>https://clarence.tw/en/notes/llm/ollama-setup/</link><pubDate>Mon, 26 Oct 2026 00:00:00 +0800</pubDate><guid>https://clarence.tw/en/notes/llm/ollama-setup/</guid><description>&lt;section class="note-card " aria-labelledby="note-section-version-and-safety-scope-2"&gt;
 &lt;div class="item"&gt;
 &lt;h2 class="note-title" id="note-section-version-and-safety-scope-2"&gt;&lt;span&gt;Version and safety scope&lt;/span&gt;&lt;/h2&gt;
 &lt;div class="card"&gt;
@@ -38,97 +78,6 @@
 &lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;cdk deploy
 &lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;cdk deploy --all
 &lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;cdk destroy&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;Run &lt;code&gt;cdk diff&lt;/code&gt; before deployment and keep environment-specific values out of construct code.&lt;/p&gt;&lt;/div&gt;
-&lt;/div&gt;
-&lt;/div&gt;
-&lt;/section&gt;</description></item><item><title>AWS CLI Quick Reference</title><link>https://clarence.tw/en/notes/aws/aws-cli/</link><pubDate>Sat, 11 Jul 2026 00:00:00 +0800</pubDate><guid>https://clarence.tw/en/notes/aws/aws-cli/</guid><description>&lt;section class="note-card " aria-labelledby="note-section-version-and-safety-scope-2"&gt;
-&lt;div class="item"&gt;
-&lt;h2 class="note-title" id="note-section-version-and-safety-scope-2"&gt;&lt;span&gt;Version and safety scope&lt;/span&gt;&lt;/h2&gt;
-&lt;div class="card"&gt;
-&lt;div class="card-body"&gt;&lt;p&gt;&lt;strong&gt;Last reviewed: July 11, 2026&lt;/strong&gt;&lt;/p&gt;
-&lt;p&gt;This is a general command reference, not a version-pinned runbook. Check the installed version, current official documentation, and the target account, host, and path before use. Commands that deploy, destroy, delete, prune, sync, upgrade, or change system settings can cause cost, downtime, or data loss; preview changes and back up where appropriate.&lt;/p&gt;
-&lt;/div&gt;
-&lt;/div&gt;
-&lt;/div&gt;
-&lt;/section&gt;
-&lt;section class="note-card " aria-labelledby="note-section-install-and-configure-2"&gt;
-&lt;div class="item"&gt;
-&lt;h2 class="note-title" id="note-section-install-and-configure-2"&gt;&lt;span&gt;Install and configure&lt;/span&gt;&lt;/h2&gt;
-&lt;div class="card"&gt;
-&lt;div class="card-body"&gt;&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;brew install awscli
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;aws --version
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;aws configure
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;aws configure --profile production
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;aws configure list --profile production
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;aws sts get-caller-identity --profile production&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;Use named profiles for production or customer accounts. Avoid long-lived credentials in shell history or shared notes.&lt;/p&gt;&lt;/div&gt;
-&lt;/div&gt;
-&lt;/div&gt;
-&lt;/section&gt;</description></item><item><title>macOS Administration Commands</title><link>https://clarence.tw/en/notes/mac/launchpad/</link><pubDate>Sat, 11 Jul 2026 00:00:00 +0800</pubDate><guid>https://clarence.tw/en/notes/mac/launchpad/</guid><description>&lt;section class="note-card " aria-labelledby="note-section-version-and-safety-scope-2"&gt;
-&lt;div class="item"&gt;
-&lt;h2 class="note-title" id="note-section-version-and-safety-scope-2"&gt;&lt;span&gt;Version and safety scope&lt;/span&gt;&lt;/h2&gt;
-&lt;div class="card"&gt;
-&lt;div class="card-body"&gt;&lt;p&gt;&lt;strong&gt;Last reviewed: July 11, 2026&lt;/strong&gt;&lt;/p&gt;
-&lt;p&gt;This is a general command reference, not a version-pinned runbook. Check the installed version, current official documentation, and the target account, host, and path before use. Commands that deploy, destroy, delete, prune, sync, upgrade, or change system settings can cause cost, downtime, or data loss; preview changes and back up where appropriate.&lt;/p&gt;
-&lt;/div&gt;
-&lt;/div&gt;
-&lt;/div&gt;
-&lt;/section&gt;
-&lt;section class="note-card " aria-labelledby="note-section-launchpad-and-dock-2"&gt;
-&lt;div class="item"&gt;
-&lt;h2 class="note-title" id="note-section-launchpad-and-dock-2"&gt;&lt;span&gt;Launchpad and Dock&lt;/span&gt;&lt;/h2&gt;
-&lt;div class="card"&gt;
-&lt;div class="card-body"&gt;&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;defaults write com.apple.dock ResetLaunchPad -bool true
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;killall Dock
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;defaults write com.apple.dock autohide -bool true
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;defaults write com.apple.dock tilesize -int &lt;span style="color:#a5d6ff"&gt;50&lt;/span&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;killall Dock&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;Dock changes usually need &lt;code&gt;killall Dock&lt;/code&gt; before they appear.&lt;/p&gt;&lt;/div&gt;
-&lt;/div&gt;
-&lt;/div&gt;
-&lt;/section&gt;</description></item><item><title>Package Management Commands</title><link>https://clarence.tw/en/notes/system/package-management/</link><pubDate>Sat, 11 Jul 2026 00:00:00 +0800</pubDate><guid>https://clarence.tw/en/notes/system/package-management/</guid><description>&lt;section class="note-card " aria-labelledby="note-section-version-and-safety-scope-2"&gt;
-&lt;div class="item"&gt;
-&lt;h2 class="note-title" id="note-section-version-and-safety-scope-2"&gt;&lt;span&gt;Version and safety scope&lt;/span&gt;&lt;/h2&gt;
-&lt;div class="card"&gt;
-&lt;div class="card-body"&gt;&lt;p&gt;&lt;strong&gt;Last reviewed: July 11, 2026&lt;/strong&gt;&lt;/p&gt;
-&lt;p&gt;This is a general command reference, not a version-pinned runbook. Check the installed version, current official documentation, and the target account, host, and path before use. Commands that deploy, destroy, delete, prune, sync, upgrade, or change system settings can cause cost, downtime, or data loss; preview changes and back up where appropriate.&lt;/p&gt;
-&lt;/div&gt;
-&lt;/div&gt;
-&lt;/div&gt;
-&lt;/section&gt;
-&lt;section class="note-card " aria-labelledby="note-section-homebrew-2"&gt;
-&lt;div class="item"&gt;
-&lt;h2 class="note-title" id="note-section-homebrew-2"&gt;&lt;span&gt;Homebrew&lt;/span&gt;&lt;/h2&gt;
-&lt;div class="card"&gt;
-&lt;div class="card-body"&gt;&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;brew update
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;brew install git node hugo
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;brew install --cask visual-studio-code
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;brew list
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;brew outdated
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;brew upgrade
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;brew cleanup&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;Use &lt;code&gt;brew outdated&lt;/code&gt; before broad upgrades on machines used for active development.&lt;/p&gt;&lt;/div&gt;
-&lt;/div&gt;
-&lt;/div&gt;
-&lt;/section&gt;</description></item><item><title>System Administration Commands</title><link>https://clarence.tw/en/notes/system/system-commands/</link><pubDate>Sat, 11 Jul 2026 00:00:00 +0800</pubDate><guid>https://clarence.tw/en/notes/system/system-commands/</guid><description>&lt;section class="note-card " aria-labelledby="note-section-version-and-safety-scope-2"&gt;
-&lt;div class="item"&gt;
-&lt;h2 class="note-title" id="note-section-version-and-safety-scope-2"&gt;&lt;span&gt;Version and safety scope&lt;/span&gt;&lt;/h2&gt;
-&lt;div class="card"&gt;
-&lt;div class="card-body"&gt;&lt;p&gt;&lt;strong&gt;Last reviewed: July 11, 2026&lt;/strong&gt;&lt;/p&gt;
-&lt;p&gt;This is a general command reference, not a version-pinned runbook. Check the installed version, current official documentation, and the target account, host, and path before use. Commands that deploy, destroy, delete, prune, sync, upgrade, or change system settings can cause cost, downtime, or data loss; preview changes and back up where appropriate.&lt;/p&gt;
-&lt;/div&gt;
-&lt;/div&gt;
-&lt;/div&gt;
-&lt;/section&gt;
-&lt;section class="note-card " aria-labelledby="note-section-system-inspection-2"&gt;
-&lt;div class="item"&gt;
-&lt;h2 class="note-title" id="note-section-system-inspection-2"&gt;&lt;span&gt;System inspection&lt;/span&gt;&lt;/h2&gt;
-&lt;div class="card"&gt;
-&lt;div class="card-body"&gt;&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;uname -a
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;cat /etc/os-release
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;lscpu
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;free -h
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;df -h
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;lsblk
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;ip addr show
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;ip route show&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;Capture these basics first when documenting a server incident.&lt;/p&gt;&lt;/div&gt;
 &lt;/div&gt;
 &lt;/div&gt;
 &lt;/section&gt;</description></item><item><title>Docker Commands Cheat Sheet: Images, Containers, Compose, and Cleanup</title><link>https://clarence.tw/en/notes/docker/docker-commands/</link><pubDate>Sat, 11 Jul 2026 00:00:00 +0800</pubDate><guid>https://clarence.tw/en/notes/docker/docker-commands/</guid><description>&lt;section class="note-card " aria-labelledby="note-section-version-and-safety-scope-2"&gt;

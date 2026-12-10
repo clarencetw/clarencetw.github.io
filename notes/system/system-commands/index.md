@@ -10,7 +10,7 @@ Linux / Unix system information、file operations、systemd 與 network diagnost
 
 ## 版本與安全範圍
 
-**最後檢視：2026-07-11**
+**最後檢視：2026-07-11；2026-12-11 修正部分指令、用語與風險標示**
 
 這是通用指令速查，不是綁定特定版本的完整 runbook。執行前請確認工具版本、目前官方文件、帳號／主機／路徑等目標；涉及 deploy、destroy、delete、prune、sync、upgrade 或系統設定變更的指令，可能造成費用、停機或資料遺失，請先預覽差異並視需要備份。
 
@@ -38,11 +38,11 @@ ip route show           # 路由表
 netstat -tuln           # 網路連線狀態
 ss -tuln                # 現代版 netstat
 
-# 查看程序資訊
-ps aux                  # 所有程序
-top                     # 即時程序監控
+# 查看行程資訊
+ps aux                  # 所有行程
+top                     # 即時行程監控
 htop                    # 更好的 top (需安裝)
-pgrep nginx             # 尋找特定程序
+pgrep nginx             # 尋找特定行程
 ```
 
 <!-- 檔案與目錄操作 -->
@@ -82,7 +82,7 @@ unzip archive.zip                   # ZIP 解壓縮
 ```bash
 # 服務狀態
 sudo systemctl status nginx        # 查看服務狀態
-sudo systemctl is-active nginx     # 檢查是否運行
+sudo systemctl is-active nginx     # 檢查是否執行中
 sudo systemctl is-enabled nginx    # 檢查是否開機啟動
 
 # 服務控制
@@ -95,14 +95,14 @@ sudo systemctl reload nginx        # 重新載入設定
 sudo systemctl enable nginx        # 設定開機啟動
 sudo systemctl disable nginx       # 取消開機啟動
 
-# 查看日誌
-sudo journalctl -u nginx           # 查看服務日誌
-sudo journalctl -u nginx -f        # 即時查看日誌
-sudo journalctl -u nginx --since "1 hour ago"  # 查看最近一小時日誌
+# 查看 log
+sudo journalctl -u nginx           # 查看服務的 log
+sudo journalctl -u nginx -f        # 即時查看 log
+sudo journalctl -u nginx --since "1 hour ago"  # 查看最近一小時的 log
 
 # 列出服務
 systemctl list-units --type=service            # 所有服務
-systemctl list-units --type=service --state=running  # 運行中服務
+systemctl list-units --type=service --state=running  # 執行中的服務
 systemctl list-unit-files --type=service       # 所有服務檔案
 ```
 
@@ -125,7 +125,7 @@ nmap -p 80,443 example.com  # 掃描特定埠
 # 網路連線
 netstat -tuln           # 查看監聽埠
 ss -tuln                # 現代版 netstat
-lsof -i :80             # 查看使用特定埠的程序
+lsof -i :80             # 查看使用特定埠的行程
 
 # 下載工具
 wget https://example.com/file.zip       # 下載檔案
@@ -154,7 +154,7 @@ iostat 1                # I/O 統計 (需安裝 sysstat)
 
 # 網路監控
 iftop                   # 網路流量監控 (需安裝)
-nethogs                 # 按程序顯示網路使用 (需安裝)
+nethogs                 # 依行程顯示網路使用量 (需安裝)
 ```
 
 <!-- 定時任務 -->
@@ -162,11 +162,11 @@ nethogs                 # 按程序顯示網路使用 (需安裝)
 
 ```bash
 # 編輯 crontab
-crontab -e              # 編輯當前使用者的 crontab
+crontab -e              # 編輯目前使用者的 crontab
 sudo crontab -e         # 編輯 root 的 crontab
 
 # 查看 crontab
-crontab -l              # 列出當前使用者的 crontab
+crontab -l              # 列出目前使用者的 crontab
 sudo crontab -l         # 列出 root 的 crontab
 
 # Cron 時間格式
@@ -180,7 +180,7 @@ sudo crontab -l         # 列出 root 的 crontab
 0 0 * * 0               # 每週日
 */5 * * * *             # 每 5 分鐘
 
-# 查看 cron 日誌
+# 查看 cron 的 log
 sudo tail -f /var/log/cron      # CentOS/RHEL
 sudo tail -f /var/log/syslog    # Ubuntu/Debian
 ```

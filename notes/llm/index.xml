@@ -64,7 +64,7 @@
 &lt;/tr&gt;
 &lt;tr&gt;
 &lt;td style="text-align: left"&gt;&lt;code&gt;ollama stop MODEL&lt;/code&gt;&lt;/td&gt;
-&lt;td style="text-align: left"&gt;立即從記憶體卸載模型&lt;/td&gt;
+&lt;td style="text-align: left"&gt;立即從記憶體卸除模型&lt;/td&gt;
 &lt;/tr&gt;
 &lt;tr&gt;
 &lt;td style="text-align: left"&gt;&lt;code&gt;ollama cp SOURCE DESTINATION&lt;/code&gt;&lt;/td&gt;
@@ -106,7 +106,7 @@
 &lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#8b949e;font-style:italic"&gt;# 查看已載入的模型、佔用大小與 GPU/CPU 分配&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;ollama ps
 &lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#8b949e;font-style:italic"&gt;# 立即卸載模型，釋放 RAM / VRAM（不會刪除檔案）&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#8b949e;font-style:italic"&gt;# 立即卸除模型，釋放 RAM / VRAM（不會刪除檔案）&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;ollama stop llama3.2&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;&lt;code&gt;ollama ps&lt;/code&gt; 的 &lt;code&gt;PROCESSOR&lt;/code&gt; 欄位：&lt;code&gt;100% GPU&lt;/code&gt; 代表完全載入 GPU；&lt;code&gt;100% CPU&lt;/code&gt; 代表完全在系統記憶體；&lt;code&gt;48%/52% CPU/GPU&lt;/code&gt; 代表部分在 GPU、部分在系統記憶體。&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;查看模型資訊：&lt;/strong&gt;&lt;/p&gt;
 &lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:2;-o-tab-size:2;tab-size:2;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;ollama show llama3.2

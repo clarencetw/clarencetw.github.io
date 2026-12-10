@@ -31,8 +31,8 @@ cdk diff
 cdk destroy
 ```
 
-<!-- CDK 最佳實踐 -->
-## CDK 最佳實踐
+<!-- CDK 最佳實務 -->
+## CDK 最佳實務
 
 1. **使用 Environment 變數**
 ```typescript

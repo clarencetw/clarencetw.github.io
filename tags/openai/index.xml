@@ -17,6 +17,6 @@
 &lt;li&gt;&lt;strong&gt;切段&lt;/strong&gt;：先估算 token 數，超過模型可處理的長度就依段落或語意邊界切段，必要時保留少量重疊，避免重點剛好被切斷。&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;模型呼叫&lt;/strong&gt;：短文字直接摘要；長文字用 map-reduce 的方式，先對每一段產生摘要，再把段落摘要合併成最終摘要。這樣每次呼叫的輸入都在可控範圍內，失敗時也只需要重跑單一段落。&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;驗證&lt;/strong&gt;：檢查輸出格式、必要欄位、長度與明顯的錯誤，不通過就標記為失敗或進入重試。&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;輸出&lt;/strong&gt;：把結果連同使用的模型、prompt 版本與處理狀態一起保存，之後才能追查與比較。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;輸出&lt;/strong&gt;：把結果連同使用的模型、prompt 版本與處理狀態一起留存，之後才能追查與比較。&lt;/li&gt;
 &lt;/ol&gt;
-&lt;p&gt;使用 local model 時，context length 要特別留意。Ollama 的預設 context length 會依 VRAM 大小決定，可以用 &lt;code&gt;OLLAMA_CONTEXT_LENGTH&lt;/code&gt; 調整，並透過 &lt;code&gt;ollama ps&lt;/code&gt; 的 CONTEXT 欄位確認實際配置（&lt;a href="https://docs.ollama.com/context-length" target="_blank" rel="noopener"&gt;Context length 官方文件&lt;/a&gt;）。如果沒有確認這個設定，長文字可能沒有被模型完整看到。Ollama 的安裝、指令與環境變數，我整理在 &lt;a href="https://clarence.tw/notes/llm/ollama-setup/"&gt;Ollama 指令與設定速查&lt;/a&gt;。&lt;/p&gt;</description></item></channel></rss>
+&lt;p&gt;使用 local model 時，context length 要特別留意。Ollama 的預設 context length 會依 VRAM 大小決定，可以用 &lt;code&gt;OLLAMA_CONTEXT_LENGTH&lt;/code&gt; 調整，並透過 &lt;code&gt;ollama ps&lt;/code&gt; 的 CONTEXT 欄位確認實際設定（&lt;a href="https://docs.ollama.com/context-length" target="_blank" rel="noopener"&gt;Context length 官方文件&lt;/a&gt;）。如果沒有確認這個設定，長文字可能沒有被模型完整看到。Ollama 的安裝、指令與環境變數，我整理在 &lt;a href="https://clarence.tw/notes/llm/ollama-setup/"&gt;Ollama 指令與設定速查&lt;/a&gt;。&lt;/p&gt;</description></item></channel></rss>

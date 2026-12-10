@@ -43,7 +43,7 @@ ollama serve
 | `ollama list`／`ollama ls` | 列出已下載的模型 |
 | `ollama ps` | 列出目前載入記憶體的模型 |
 | `ollama show MODEL` | 查看模型資訊 |
-| `ollama stop MODEL` | 立即從記憶體卸載模型 |
+| `ollama stop MODEL` | 立即從記憶體卸除模型 |
 | `ollama cp SOURCE DESTINATION` | 以新名稱複製模型 |
 | `ollama rm MODEL [MODEL...]` | **刪除模型（無法復原）** |
 | `ollama create NAME -f Modelfile` | 從 Modelfile 建立自訂模型 |
@@ -72,7 +72,7 @@ ollama ls
 # 查看已載入的模型、佔用大小與 GPU/CPU 分配
 ollama ps
 
-# 立即卸載模型，釋放 RAM / VRAM（不會刪除檔案）
+# 立即卸除模型，釋放 RAM / VRAM（不會刪除檔案）
 ollama stop llama3.2
 ```
 
@@ -160,7 +160,7 @@ Ollama server 透過環境變數設定，完整清單可用 `ollama serve --help
 | :-- | :-- | :-- |
 | `OLLAMA_HOST` | server 監聽位址與 port | `127.0.0.1:11434` |
 | `OLLAMA_MODELS` | 模型存放目錄 | 見上方「模型存放位置」 |
-| `OLLAMA_KEEP_ALIVE` | 模型閒置後留在記憶體的時間；負數為永久，`0` 為立即卸載 | `5m` |
+| `OLLAMA_KEEP_ALIVE` | 模型閒置後留在記憶體的時間；負數為永久，`0` 為立即卸除 | `5m` |
 | `OLLAMA_CONTEXT_LENGTH` | 預設 context length | 依 VRAM：<24 GiB 為 4k、24–48 GiB 為 32k、≥48 GiB 為 256k |
 | `OLLAMA_NUM_PARALLEL` | 每個模型同時處理的請求數 | `1` |
 | `OLLAMA_MAX_LOADED_MODELS` | 可同時載入的模型數 | GPU 數 × 3；CPU 推論為 3 |
@@ -285,7 +285,7 @@ curl http://localhost:11434/api/chat -d '{
 # 預先載入並常駐記憶體
 curl http://localhost:11434/api/generate -d '{"model": "llama3.2", "keep_alive": -1}'
 
-# 立即卸載模型
+# 立即卸除模型
 curl http://localhost:11434/api/generate -d '{"model": "llama3.2", "keep_alive": 0}'
 
 # ⚠️ 刪除模型（等同 ollama rm，無法復原）

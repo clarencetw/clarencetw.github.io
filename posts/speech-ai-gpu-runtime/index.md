@@ -10,7 +10,7 @@ language: "zh-tw"
 
 自 2022 年起，我在工作中負責把 Kaldi、Whisper 這類 speech recognition 技術與 GPU runtime 接進實際的系統，範圍包含 model inference、system deployment 與後續的 performance maintenance。
 
-這篇不是某個專案的完整案例，不會寫內部架構、資料內容或效能數據。我想整理的是自己面對這類工作的方式：怎麼看待 Kaldi 與 Whisper 的差異、為什麼我會先把 GPU runtime 弄穩，以及部署之後會固定檢查哪些東西。文中的技術說明以官方文件為準，踩坑經驗則來自我過去公開在 [blog.clarence.tw](https://blog.clarence.tw/) 的文章。
+這篇不是某個專案的完整案例，不會寫內部架構、資料內容或效能數字。我想整理的是自己面對這類工作的方式：怎麼看待 Kaldi 與 Whisper 的差異、為什麼我會先把 GPU runtime 弄穩，以及部署之後會固定檢查哪些東西。文中的技術說明以官方文件為準，踩坑經驗則來自我過去公開在 [blog.clarence.tw](https://blog.clarence.tw/) 的文章。
 
 ## Speech AI 在產品中的位置
 
@@ -127,7 +127,7 @@ sudo docker run --rm --runtime=nvidia --gpus all ubuntu nvidia-smi
 - 記錄完整的版本組合：OS、kernel、NVIDIA driver、CUDA、cuDNN、framework、模型版本與 image tag。
 - 確認 Secure Boot 狀態（`mokutil --sb-state`），決定 kernel module 要用預先簽署的套件還是自行簽署。
 - 決定 kernel 與 driver 的更新策略，避免自動更新在沒人注意時改變 GPU 環境。
-- 依模型尺寸與預期的併發量估算 VRAM，決定每張 GPU 跑幾個 process，以及用 `CUDA_VISIBLE_DEVICES` 怎麼分配。
+- 依模型尺寸與預期的同時請求量估算 VRAM，決定每張 GPU 跑幾個 process，以及用 `CUDA_VISIBLE_DEVICES` 怎麼分配。
 
 ### 部署後驗證
 

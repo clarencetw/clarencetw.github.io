@@ -14,6 +14,8 @@ AWS CLI setup, profiles, S3, EC2, and IAM commands.
 
 This is a general command reference, not a version-pinned runbook. Check the installed version, current official documentation, and the target account, host, and path before use. Commands that deploy, destroy, delete, prune, sync, upgrade, or change system settings can cause cost, downtime, or data loss; preview changes and back up where appropriate.
 
+This English page is a condensed version. The [Traditional Chinese page](https://clarence.tw/notes/aws/aws-cli/) is the full reference.
+
 ## Install and configure
 
 ```bash

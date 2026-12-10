@@ -310,14 +310,14 @@ echo "$REGISTRY_PASSWORD" | docker login -u username --password-stdin registry.e
 
 # Tag images
 docker tag my-app:latest registry.example.com/my-app:latest
-docker tag my-app:latest harbor.company.com/project/my-app:v1.0
+docker tag my-app:latest harbor.example.com/project/my-app:v1.0
 
 # Push images
 docker push registry.example.com/my-app:latest
-docker push harbor.company.com/project/my-app:v1.0
+docker push harbor.example.com/project/my-app:v1.0
 
 # Pull from a private registry
-docker pull harbor.company.com/project/my-app:v1.0
+docker pull harbor.example.com/project/my-app:v1.0
 
 # Log out
 docker logout

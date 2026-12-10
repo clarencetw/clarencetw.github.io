@@ -310,14 +310,14 @@ echo "$REGISTRY_PASSWORD" | docker login -u username --password-stdin registry.e
 
 # Image に tag を付ける
 docker tag my-app:latest registry.example.com/my-app:latest
-docker tag my-app:latest harbor.company.com/project/my-app:v1.0
+docker tag my-app:latest harbor.example.com/project/my-app:v1.0
 
 # Image を push
 docker push registry.example.com/my-app:latest
-docker push harbor.company.com/project/my-app:v1.0
+docker push harbor.example.com/project/my-app:v1.0
 
 # Private registry から pull
-docker pull harbor.company.com/project/my-app:v1.0
+docker pull harbor.example.com/project/my-app:v1.0
 
 # Logout
 docker logout

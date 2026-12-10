@@ -28,7 +28,7 @@ sudo apt-get install gitlab-runner
 export RUNNER_AUTHENTICATION_TOKEN="glrt-REDACTED"
 sudo gitlab-runner register \
   --non-interactive \
-  --url "https://gitlab.company.com/" \
+  --url "https://gitlab.example.com/" \
   --token "$RUNNER_AUTHENTICATION_TOKEN" \
   --executor "docker" \
   --docker-image "alpine:3.23"
@@ -49,7 +49,7 @@ check_interval = 0
 
 [[runners]]
   name = "docker-runner"
-  url = "https://gitlab.company.com/"
+  url = "https://gitlab.example.com/"
   token = "glrt-REDACTED"
   executor = "docker"
   [runners.custom_build_dir]
@@ -147,7 +147,7 @@ We use Harbor as a private Docker image registry for secure, efficient image man
 ```yaml
 # Use Harbor as the image registry
 variables:
-  HARBOR_REGISTRY: "harbor.company.com"
+  HARBOR_REGISTRY: "harbor.example.com"
   HARBOR_PROJECT: "myproject"
   IMAGE_NAME: "$HARBOR_REGISTRY/$HARBOR_PROJECT/myapp"
 

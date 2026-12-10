@@ -28,12 +28,14 @@ This site introduces Clarence Lin, also known publicly as Clarence and @clarence
 
 ## Technical notes
 
-- [AWS CLI Basics](https://clarence.tw/notes/aws/aws-cli/): AWS CLI setup, profiles, S3, EC2, and IAM commands.
+- [AWS CLI Basics](https://clarence.tw/notes/aws/aws-cli/): AWS CLI setup, profiles, and S3 commands.
 - [AWS CDK Tips](https://clarence.tw/notes/aws/cdk-tips/): AWS CDK operational notes.
 - [Docker Commands](https://clarence.tw/notes/docker/docker-commands/): Docker image, container, Compose, and cleanup commands.
 - [Ollama Commands and Settings](https://clarence.tw/notes/llm/ollama-setup/): Ollama CLI commands, deleting models, model storage paths, environment variables, and REST API examples.
 - [GitLab Runner config.toml](https://clarence.tw/notes/gitlab/runner-config/): GitLab Runner registration, config.toml settings, Docker-in-Docker, private registries, and common predefined CI/CD variables.
 - [System Administration Commands](https://clarence.tw/notes/system/system-commands/): Linux / Unix diagnostics and operations commands.
+- [Package Management Commands](https://clarence.tw/notes/system/package-management/): Homebrew, APT, DNF, YUM, and common developer tool installation.
+- [macOS Administration Commands](https://clarence.tw/notes/mac/launchpad/): macOS Launchpad, Dock, Finder, screenshot, and system query commands.
 
 ## External profiles
 

@@ -30,7 +30,7 @@ Website: [clarence.tw](https://clarence.tw/)
 
 Requirements:
 
-- Hugo extended `0.163.0` or newer. CI and Netlify currently pin `0.164.0`.
+- Hugo `0.170.0` or newer. CI and Netlify currently pin `0.172.0`. Hugo dropped the extended edition and LibSass in `0.170.0`; Sass is compiled by `sass-embedded` (Dart Sass), which `npm ci` installs, so run Hugo through `npm run dev` / `npm run build` or put Dart Sass on your `PATH` yourself.
 - Node.js `24.x`.
 - Go `1.23` or newer.
 
@@ -43,7 +43,7 @@ npm -v
 go version
 ```
 
-On macOS with Homebrew, update Hugo if it is below `0.163.0`:
+On macOS with Homebrew, update Hugo if it is below `0.170.0`:
 
 ```bash
 brew upgrade hugo
@@ -89,6 +89,8 @@ npm run theme:update
 - GitHub Pages publishes the generated `public` directory to the `gh-pages` branch.
 - GitHub Actions enforces Lighthouse assertions. Netlify uses the same Hugo build without the older Lighthouse Build Plugin, which is incompatible with current Node.js versions.
 - Most npm packages in this repository are generated from the Toha Hugo module by `hugo mod npm pack`; avoid manual major upgrades unless Toha updates its module metadata.
+- Theme npm packages are declared only in the Hugo-generated `packages/hugoautogen/package.json` (an npm workspace); the root `package.json` lists only what this site owns: `@fontsource/mulish`, `katex`, `simple-icons`, and `sass-embedded`. Do not copy theme packages back into the root, or Hugo will bundle the stale root versions.
+- The root `flat-cache` override removes the `rimraf` / `glob` chain (GHSA-c6wh-w8c3-cv3g) pulled in by the theme's ESLint 8 tooling; drop it once Toha moves to an ESLint that no longer depends on `flat-cache@3`.
 - GitHub issue, pull request, and commit titles should use English Conventional Commits when they map to a change; descriptions should use Traditional Chinese so the work history stays easy to review.
 
 ## SEO / AI crawler
@@ -107,7 +109,7 @@ npm run theme:update
 - Install command: `yum install golang -y && npm ci`.
 - Build command: `npm run build`.
 - Output directory: `public`.
-- Required environment variables: `HUGO_VERSION=0.164.0`, `NODE_VERSION=24`, `GO_VERSION=1.23.0`.
+- Required environment variables: `HUGO_VERSION=0.172.0`, `NODE_VERSION=24`, `GO_VERSION=1.23.0`.
 - `vercel.json` keeps deploy settings, security headers, and the `gh-pages` ignore command in the repository.
 - `static/vercel.json` is published to the `gh-pages` branch so Vercel skips builds if GitHub Pages output triggers a deployment. `gh-pages` is static output, does not include `package-lock.json`, and should not run `npm ci`.
 
@@ -117,7 +119,7 @@ npm run theme:update
 - Build command: `npm run build`. Cloudflare Pages installs dependencies from `package-lock.json` before running the build command; only use `SKIP_DEPENDENCY_INSTALL=1` with `npm ci && npm run build` when you intentionally want to own the install step.
 - Output directory: `public`.
 - `.node-version` pins Node.js `24` so Cloudflare Pages does not use the older Node.js 18 default from the v2 build image.
-- Keep Production and Preview environment variables aligned: `HUGO_VERSION=0.164.0`, `GO_VERSION=1.23.0`, `NODE_VERSION=24`, `HUGO_ENV=production`.
+- Keep Production and Preview environment variables aligned: `HUGO_VERSION=0.172.0`, `GO_VERSION=1.23.0`, `NODE_VERSION=24`, `HUGO_ENV=production`.
 - Production branch: `master`.
 - Preview branch control: use Custom branches; include `*` and exclude `gh-pages` so the GitHub Pages static output branch is not rebuilt as source.
 

@@ -24,5 +24,6 @@
     "typeit": "^8.8.7"
   },
   "name": "clarencetw.github.io",
+  "private": true,
   "version": "0.1.0"
 }

@@ -3,7 +3,7 @@
     "@fontsource/mulish": "4.5.14",
     "katex": "^0.19.1",
     "sass-embedded": "^1.109.0",
-    "simple-icons": "^16.40.0"
+    "simple-icons": "^16.41.0"
   },
   "name": "clarencetw.github.io",
   "version": "0.1.0",

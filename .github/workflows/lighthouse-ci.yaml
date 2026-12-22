@@ -33,7 +33,7 @@ jobs:
         run: npm run build
 
       - name: Audit the generated site
-        uses: treosh/lighthouse-ci-action@13.8.0
+        uses: treosh/lighthouse-ci-action@13.9.0
         with:
           configPath: ./.github/lighthouse/lighthouserc.json
           uploadArtifacts: true
